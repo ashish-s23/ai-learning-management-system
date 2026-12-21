@@ -18,9 +18,9 @@ Open [localhost:8000](http://localhost:8000). The server binds to the local mach
 1. Select **Start learning**, create a student account and leave the instructor code blank. Use a sample email and a unique password. Email ownership is not verified.
 2. Work through binary search. Choose **Sorted order** and continue. **My courses** shows your progress after you return.
 3. Ask **AI tutor** “What is BFS?” to see a lesson and its source.
-4. To publish courses, copy .env.example to .env, set INSTRUCTOR_CODE to a long random value and restart. Sign out and register a separate account with that code. Open **Create course**, add lessons and their quizzes and publish. All learners on this server can access published courses. Each course supports up to 10 lessons within a 32 KB request.
+4. To publish courses, copy .env.example to .env, set INSTRUCTOR_CODE to a long random value and restart. Sign out and register a separate account with that code. Open **Create course**, add lessons and their quizzes and publish. All learners on this server can access published courses. Each course supports up to 12 lessons within a 64 KB request.
 
-The catalog includes 27 lessons with checkpoints across data structures, machine learning, REST APIs, C++, Python, SQL, operating systems, networking and cloud computing. Open Notes to search topics, print matching notes or take any of nine six-question practice quizzes. These 54 extra questions include explanations. Practice attempts are temporary and independent of saved lesson passes.
+The catalog includes 108 lessons (12 per course) with checkpoints across data structures, machine learning, REST APIs, C++, Python, SQL, operating systems, networking and cloud computing. Open Notes to search topics, print matching notes or take any of nine 24-question practice quizzes in four groups of six. These 216 extra questions include explanations. Practice attempts are temporary and independent of saved lesson passes.
 
 ## Optional configuration
 

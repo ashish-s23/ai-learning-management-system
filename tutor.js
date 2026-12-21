@@ -28,6 +28,16 @@ const words = (s) =>
         ].includes(w),
     ) || [];
 export function retrieve(query, courses) {
+  const title = query
+    .trim()
+    .replace(/^(explain|what is)\s+/i, "")
+    .replace(/[?.!]+$/, "")
+    .trim()
+    .toLowerCase();
+  for (const c of courses) {
+    const l = c.lessons.find((l) => l.title.trim().toLowerCase() === title);
+    if (l) return { course: c.title, l };
+  }
   const docs = courses.flatMap((c) =>
     c.lessons.map((l) => ({
       l,

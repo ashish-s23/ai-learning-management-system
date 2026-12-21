@@ -1,3 +1,4 @@
+import { additional } from "./additional.js";
 import { revision } from "./revision.js";
 // Each lesson has a concept, worked example and one checkpoint.
 export const courses = [
@@ -279,8 +280,8 @@ export const courses = [
   id: "course" + i,
   title,
   category,
-  lessons: items.map(
-    ([title, text, example, question, options, answer], j) => ({
+  lessons: items
+    .map(([title, text, example, question, options, answer], j) => ({
       ...revision["course" + i][j],
       title,
       text,
@@ -288,6 +289,6 @@ export const courses = [
       question,
       options,
       answer,
-    }),
-  ),
+    }))
+    .concat(additional["course" + i]),
 }));

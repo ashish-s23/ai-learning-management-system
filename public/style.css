@@ -529,3 +529,58 @@ aside button,
     display: block;
   }
 }
+.lessonSelect {
+  display: none;
+}
+.lessonList button {
+  padding: 11px 4px;
+  line-height: 1.4;
+}
+.quizParts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  border-radius: 14px;
+  padding: 6px;
+  background: white;
+  border: 1px solid #e1e4ed;
+}
+.quizParts button {
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 3px;
+}
+.quizParts button small {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+.quizActions {
+  margin: 20px 0;
+}
+@media (max-width: 800px) {
+  .lessonSelect {
+    display: block;
+    max-width: 100%;
+    margin: 12px 0 0;
+  }
+  .lessonList {
+    display: none;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside.box {
+    padding: 16px;
+  }
+  aside.box .link {
+    margin: 8px 0 0;
+  }
+  .quizParts button {
+    font-size: 12px;
+  }
+  .quizParts button small {
+    font-size: 10px;
+  }
+}

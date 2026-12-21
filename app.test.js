@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { retrieve } from "./tutor.js";
 import { courses } from "./courses.js";
 delete process.env.MONGODB_URI;
 delete process.env.OLLAMA_MODEL;
@@ -88,12 +89,18 @@ test("Practice quizzes grade all topics without revealing answers upfront", asyn
       body: JSON.stringify({ id, answers }),
     });
   assert.equal((await submit("course0", [1])).status, 400);
-  assert.equal((await submit("course0", Array(6).fill(3))).status, 400);
+  assert.equal((await submit("course0", Array(24).fill(3))).status, 400);
   for (const course of courses) {
     const questions = course.lessons.flatMap((l) => l.practice);
     const publicLessons = data.courses.find((c) => c.id === course.id).lessons;
-    assert.equal(questions.length, 6);
+    assert.equal(questions.length, 24);
+    assert.equal(publicLessons.length, 12);
+    assert.equal(new Set(publicLessons.map((l) => l.title)).size, 12);
     for (const l of publicLessons) {
+      assert.equal(l.practice.length, 2);
+      assert.ok(l.text && l.example && l.question);
+      assert.ok(!("answer" in l));
+      assert.equal(new Set(l.options).size, 3);
       assert.ok(l.note);
       for (const p of l.practice)
         assert.deepEqual(Object.keys(p).sort(), ["options", "question"]);
@@ -109,8 +116,22 @@ test("Practice quizzes grade all topics without revealing answers upfront", asyn
           questions.map((q) => (q.answer + offset) % 3),
         )
       ).json();
-      assert.equal(result.score, offset ? 0 : 6);
-      assert.equal(result.review.length, 6);
+      assert.equal(result.score, offset ? 0 : 24);
+      assert.equal(result.review.length, 24);
     }
+  }
+});
+
+test("Every checkpoint and both review questions belong to a distinct lesson topic", () => {
+  const all = courses.flatMap((c) => c.lessons);
+  assert.equal(all.length, 108);
+  const prompts = all.flatMap((l) => [
+    l.question,
+    ...l.practice.map((q) => q.question),
+  ]);
+  assert.equal(new Set(prompts).size, 324);
+  for (const lesson of all) {
+    assert.ok([0, 1, 2].includes(lesson.answer));
+    assert.equal(retrieve("Explain " + lesson.title, courses).l, lesson);
   }
 });

@@ -155,10 +155,18 @@ function Practice({ course, back }) {
   const questions = course.lessons.flatMap((l) =>
     l.practice.map((q) => ({ ...q, topic: l.title })),
   );
+  const [part, changePart] = state(0);
+  const size = 6,
+    parts = Math.ceil(questions.length / size);
+  function jump(to) {
+    changePart(to);
+    window.scrollTo(0, 0);
+  }
   const [choices, pick] = state({}),
     [result, score] = state(null),
     [waiting, wait] = state(false),
     [error, message] = state("");
+  const incomplete = questions.findIndex((_, i) => choices[i] === undefined);
   async function submit() {
     wait(true);
     message("");
@@ -169,7 +177,7 @@ function Practice({ course, back }) {
           answers: questions.map((_, i) => choices[i]),
         }),
       );
-      window.scrollTo(0, 0);
+      jump(0);
     } catch (e) {
       message(e.message);
     } finally {
@@ -193,6 +201,7 @@ function Practice({ course, back }) {
           <button
             className="primary"
             onClick={() => {
+              jump(0);
               pick({});
               score(null);
             }}
@@ -206,10 +215,35 @@ function Practice({ course, back }) {
           progress.
         </p>
       )}
+      <div className="quizParts" aria-label="Question groups">
+        {Array.from({ length: parts }, (_, partIndex) => {
+          const offset = partIndex * size,
+            group = questions.slice(offset, offset + size);
+          const total = group.filter((_, n) =>
+            result
+              ? result.review[offset + n].answer === choices[offset + n]
+              : choices[offset + n] !== undefined,
+          ).length;
+          return (
+            <button
+              key={offset}
+              aria-current={partIndex === part ? "step" : undefined}
+              className={partIndex === part ? "active" : ""}
+              onClick={() => jump(partIndex)}
+            >
+              Q{offset + 1}–{offset + group.length}
+              <small>
+                {total}/{group.length} {result ? "correct" : "done"}
+              </small>
+            </button>
+          );
+        })}
+      </div>
       {questions.map((q, i) => {
+        if (Math.floor(i / size) !== part) return null;
         const review = result?.review[i];
         return (
-          <section key={i} className="box">
+          <section key={i} id={"question-" + i} className="box">
             <small>
               {i + 1} / {questions.length} · {q.topic}
             </small>
@@ -248,6 +282,31 @@ function Practice({ course, back }) {
           </section>
         );
       })}
+      <div className="row quizActions">
+        <button disabled={part === 0} onClick={() => jump(part - 1)}>
+          <ArrowLeft /> Previous
+        </button>
+        {part < parts - 1 && (
+          <button className="primary" onClick={() => jump(part + 1)}>
+            Next questions <ArrowRight />
+          </button>
+        )}
+        {part === parts - 1 && incomplete !== -1 && (
+          <button
+            className="link"
+            onClick={() => {
+              changePart(Math.floor(incomplete / size));
+              requestAnimationFrame(() =>
+                document
+                  .getElementById("question-" + incomplete)
+                  ?.scrollIntoView({ block: "center" }),
+              );
+            }}
+          >
+            Go to unanswered Q{incomplete + 1}
+          </button>
+        )}
+      </div>
       {error && <p role="alert">{error}</p>}
       {!result ? (
         <button
@@ -533,17 +592,34 @@ function App() {
             <h1>{course.title}</h1>
             <div className="layout">
               <aside className="box">
-                <small>LESSONS</small>
-                {course.lessons.map((l, i) => (
-                  <button
-                    key={i}
-                    className={index === i ? "active" : ""}
-                    onClick={() => start(course, i)}
-                  >
-                    {done(course, i) ? <CheckCircle /> : i + 1}
-                    {l.title}
-                  </button>
-                ))}
+                <small>
+                  LESSON {index + 1} OF {course.lessons.length}
+                </small>
+                <select
+                  className="lessonSelect"
+                  aria-label="Choose lesson"
+                  value={index}
+                  onChange={(e) => start(course, Number(e.target.value))}
+                >
+                  {course.lessons.map((l, i) => (
+                    <option key={i} value={i}>
+                      {done(course, i) ? "✓ " : ""}
+                      {i + 1}. {l.title}
+                    </option>
+                  ))}
+                </select>
+                <div className="lessonList">
+                  {course.lessons.map((l, i) => (
+                    <button
+                      key={i}
+                      className={index === i ? "active" : ""}
+                      onClick={() => start(course, i)}
+                    >
+                      {done(course, i) ? <CheckCircle /> : i + 1}
+                      {l.title}
+                    </button>
+                  ))}
+                </div>
                 {lesson.practice?.length > 0 && (
                   <button className="link" onClick={() => practice(course)}>
                     Practice quiz <ArrowRight />
@@ -729,7 +805,7 @@ function App() {
             <div className="row">
               <button
                 type="button"
-                disabled={count >= 10}
+                disabled={count >= 12}
                 onClick={() => number(count + 1)}
               >
                 + Add lesson

@@ -8,7 +8,7 @@ const derive = promisify(scrypt);
 export function createApp(db, hosted = false) {
   const app = express();
   if (!hosted) app.use(express.static("public"));
-  app.use(express.json({ limit: "32kb" }));
+  app.use(express.json({ limit: "64kb" }));
   const string = (x, max = 100) =>
     typeof x === "string" && x.trim().length > 0 && x.length <= max;
   const fail = (res, error, status = 400) => res.status(status).json({ error });
@@ -143,7 +143,7 @@ export function createApp(db, hosted = false) {
       !string(category, 40) ||
       !Array.isArray(lessons) ||
       !lessons.length ||
-      lessons.length > 10 ||
+      lessons.length > 12 ||
       !lessons.every(
         (l) =>
           l &&
