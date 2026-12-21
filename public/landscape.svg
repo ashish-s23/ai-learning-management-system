@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#aab7ff"/><stop offset="1" stop-color="#ffe0c6"/></linearGradient>
+<linearGradient id="fog"><stop stop-color="#e5e8ff"/><stop offset=".44" stop-color="#e5e8ff" stop-opacity="0"/></linearGradient>
+<path id="tree" d="M0 0l6 -16h-3l5 -15h-2l4 -14 4 14h-2l5 15h-3l6 16Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H780V280H0Z"/>
+<circle cx="552" cy="109" r="67" fill="#fff1bb"/>
+<path fill="#ebefff" d="M196 93h170q-9-9-42-10-27-30-53-4-28-4-39 9zM628 60h119l-24-5q-21-28-47-4-18-5-27 6z"/>
+<path fill="#929bdf" d="M0 175L200 140 244 145 363 89 467 147 550 140 670 89 780 123V280H0"/>
+<path fill="#616bd2" d="M0 208L293 129 402 167 557 104 650 149 780 75V280H0"/>
+<path fill="#444aba" d="M0 210Q190 118 370 181T780 105V280H0"/>
+<path fill="#27358e" d="M0 243Q165 275 367 203T780 213V280H0"/>
+<path fill="#ffbc83" d="M550 160Q376 180 550 195T447 280H294Q630 223 514 206T550 160"/>
+<g fill="#152565"><path d="M490 280Q722 185 780 164V280"/><use href="#tree" x="708" y="202"/><use href="#tree" x="729" y="196"/><use href="#tree" x="673" y="217"/><use href="#tree" x="655" y="224"/><use href="#tree" x="322" y="224"/><use href="#tree" x="297" y="233"/></g>
+<path stroke="#232e73" stroke-width="3" d="M557 105V61"/><path fill="#f95836" d="M558 61l37 9-37 10Z"/>
+<path fill="none" stroke="#243276" stroke-width="2" d="M424 54q7 0 11 6 3-6 10-6m-48 17q6 0 9 5 4-5 8-5m46-36q6 0 9 5 4-5 8-5"/>
+<path fill="url(#fog)" d="M0 0H780V280H0Z"/>
+</svg>

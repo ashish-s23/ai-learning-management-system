@@ -1,0 +1,26 @@
+{
+  "name": "ai-lms",
+  "version": "1.0.0",
+  "description": "Atlas learning workspace",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "npm run build && node --env-file-if-exists=.env server.js",
+    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "lucide-react": "^1.94.0",
+    "mongoose": "^9.13.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

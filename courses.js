@@ -1,0 +1,105 @@
+// Each lesson has a concept, worked example and one checkpoint.
+export const courses = [
+  [
+    "Data Structures & Algorithms",
+    "Computer science",
+    [
+      [
+        "Binary search",
+        "Binary search finds a target in a sorted array by halving the search interval. Compare the middle value with the target. If it is smaller, discard the left half including the middle. Otherwise, keep searching to the left unless the values match. Stop when the interval is empty. The time complexity is O(log n).",
+        "Find 12 in [2, 5, 8, 12, 17]. The middle value is 8. Discard 2, 5 and 8. The lower middle of [12, 17] is 12, so return index 3.",
+        "Which property allows us to discard half the array?",
+        ["Unique entries", "Sorted order", "Even length"],
+        1,
+      ],
+      [
+        "Stacks and queues",
+        "A stack removes the latest item first (LIFO). A queue removes the earliest item first (FIFO). Use a stack for undo history and a queue for requests processed in arrival order.",
+        "Push A, B and C. A stack pops C first. A queue with the same arrivals serves A first.",
+        "Which structure fits an undo button?",
+        ["Stack", "Queue", "Sorted array"],
+        0,
+      ],
+      [
+        "Breadth-first search",
+        "Breadth-first search (BFS) explores a graph one layer at a time. Put the start node in a queue. Mark each node visited when adding it. Explore all unvisited neighbors of each dequeued node. The first visit gives the shortest distance in edges for an unweighted graph.",
+        "A connects to B and C. B connects to D. Starting at A, the layers are [A], [B, C], [D]. D is two edges away.",
+        "What holds the BFS frontier?",
+        ["Stack", "Set alone", "Queue"],
+        2,
+      ],
+    ],
+  ],
+  [
+    "Machine Learning Basics",
+    "Artificial intelligence",
+    [
+      [
+        "Features and labels",
+        "Supervised learning uses labeled examples to predict outcomes. A feature is an input measured before prediction. The label is the outcome to learn. Never include information that only appears after the outcome.",
+        "To estimate trip duration, use distance and time of departure as features. Minutes taken is the label.",
+        "Which value is the label here?",
+        ["Distance", "Departure time", "Trip duration"],
+        2,
+      ],
+      [
+        "Training and testing",
+        "Fit a model on training data. Use validation data to choose settings. Keep a separate test set for a final estimate of performance on new data. Overfitting happens when the model memorizes training patterns that fail to generalize.",
+        "A tree scores 99% on training but 61% on validation. Limit its depth and compare validation scores again.",
+        "Which split guides model tuning?",
+        ["Validation", "Final test", "All records together"],
+        0,
+      ],
+      [
+        "Precision and recall",
+        "Precision measures how many positive predictions are correct. Recall measures how many actual positives were found. Divide true positives by predicted positives for precision and by actual positives for recall.",
+        "Of 10 flagged messages, 8 were spam. There were 16 spam messages overall. Precision is 8/10 and recall is 8/16.",
+        "What is the recall?",
+        ["80%", "50%", "100%"],
+        1,
+      ],
+    ],
+  ],
+  [
+    "Building REST APIs",
+    "Web development",
+    [
+      [
+        "Routes and methods",
+        "A route combines an HTTP method and a path. GET reads a resource. POST often creates one. PATCH applies partial changes. DELETE removes a resource. Use nouns for paths.",
+        "GET /students/42 reads one record. PATCH /students/42 with a new name changes only that field.",
+        "Which method reads a record?",
+        ["POST", "GET", "DELETE"],
+        1,
+      ],
+      [
+        "Express middleware",
+        "Express middleware processes a request before the final handler. It can validate input, end the response or call next() to pass control. Register middleware before routes that depend on it.",
+        "Register app.use(express.json()) before a POST route to parse JSON into req.body.",
+        "How does middleware pass control?",
+        ["res.end()", "return alone", "next()"],
+        2,
+      ],
+      [
+        "Status codes",
+        "HTTP response codes describe the result. Send 201 after creating a record, 400 for malformed input and 404 when the requested resource does not exist. A 500 indicates an unexpected server error.",
+        "POST /students creates a new student. Return 201 with the created record.",
+        "Which code means created?",
+        ["201", "404", "500"],
+        0,
+      ],
+    ],
+  ],
+].map(([title, category, items], i) => ({
+  id: "course" + i,
+  title,
+  category,
+  lessons: items.map(([title, text, example, question, options, answer]) => ({
+    title,
+    text,
+    example,
+    question,
+    options,
+    answer,
+  })),
+}));
