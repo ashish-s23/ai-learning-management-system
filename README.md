@@ -40,10 +40,16 @@ The tests use in-memory SQLite and no model. They cover permissions, answer visi
 | File       | Purpose                                                             |
 | ---------- | ------------------------------------------------------------------- |
 | app.jsx    | Dashboard, authentication, course player, editor and tutor          |
-| server.js  | JSON API, cookie sessions, scrypt password hashing and quiz grading |
+| application.js  | JSON API, cookie sessions, scrypt password hashing and quiz grading |
 | db.js      | MongoDB and SQLite storage adapters                                 |
 | tutor.js   | Lesson retrieval and optional Ollama generation                     |
 | courses.js | Starter curriculum and private answer keys                          |
 | public/    | HTML, CSS and original landscape illustration                       |
 
 This is a local educational project. Before hosting for multiple users, configure HTTPS and secure cookies, add account recovery, email verification, session cleanup, persistent rate limits, backups and moderation for instructor content.
+
+## Netlify
+
+Connect the main branch with the repository root as the base directory. The netlify.toml file builds the app, publishes public and routes /api/* through the function in netlify/functions/api.mjs. Deploy through Git so Netlify bundles the function.
+
+The hosted demo uses Netlify Blobs for persistent records unless MONGODB_URI is configured for the function. Existing local SQLite records stay local. Keep INSTRUCTOR_CODE in the Netlify environment if needed. Leave OLLAMA_MODEL unset on Netlify to use lesson search. Local Ollama is only reachable when running the app on the same machine. Use sample accounts for demos.
