@@ -20,7 +20,7 @@ Open [localhost:8000](http://localhost:8000). The server binds to the local mach
 3. Ask **AI tutor** “What is BFS?” to see a lesson and its source.
 4. To publish courses, copy .env.example to .env, set INSTRUCTOR_CODE to a long random value and restart. Sign out and register a separate account with that code. Open **Create course**, add lessons and their quizzes and publish. All learners on this server can access published courses. Each course supports up to 10 lessons within a 32 KB request.
 
-The catalog includes nine lessons and checkpoints across Data Structures & Algorithms, Machine Learning Basics and Building REST APIs.
+The catalog includes 27 lessons with checkpoints across data structures, machine learning, REST APIs, C++, Python, SQL, operating systems, networking and cloud computing. Open Notes to search topics, print matching notes or take any of nine six-question practice quizzes. These 54 extra questions include explanations. Practice attempts are temporary and independent of saved lesson passes.
 
 ## Optional configuration
 

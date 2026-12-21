@@ -94,7 +94,13 @@ export function createApp(db, hosted = false) {
     const u = req.user;
     const list = (await catalog()).map((c) => ({
       ...c,
-      lessons: c.lessons.map(({ answer, ...lesson }) => lesson),
+      lessons: c.lessons.map(({ answer, practice, ...lesson }) => ({
+        ...lesson,
+        practice: practice?.map(({ question, options }) => ({
+          question,
+          options,
+        })),
+      })),
     }));
     res.json({
       user: u,
@@ -102,6 +108,27 @@ export function createApp(db, hosted = false) {
       enrolled: u ? await db.list("join:" + u.id + ":") : [],
       passed: u ? await db.list("pass:" + u.id + ":") : [],
       model: !!process.env.OLLAMA_MODEL,
+    });
+  });
+  // Practice is open to readers and never changes enrollment or passes.
+  app.post("/api/practice", (req, res) => {
+    const { id, answers } = req.body;
+    const questions = courses
+      .find((c) => c.id === id)
+      ?.lessons.flatMap((l) => l.practice);
+    if (
+      !questions ||
+      !Array.isArray(answers) ||
+      answers.length !== questions.length ||
+      !answers.every((a) => [0, 1, 2].includes(a))
+    )
+      return fail(res, "Choose one answer per question.");
+    res.json({
+      score: questions.filter((q, i) => q.answer === answers[i]).length,
+      review: questions.map(({ answer, explanation }) => ({
+        answer,
+        explanation,
+      })),
     });
   });
   app.use("/api", (req, res, next) =>

@@ -1,6 +1,7 @@
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  NotebookText,
   Layers,
   LayoutGrid,
   BookOpen,
@@ -72,10 +73,209 @@ function Art({ i }) {
     </svg>
   );
 }
+function Notes({ courses, practice }) {
+  const [query, find] = state("");
+  const [subject, choose] = state("");
+  const matches = courses
+    .filter((c) => !subject || subject === c.id)
+    .map((c) => ({
+      ...c,
+      lessons: c.lessons.filter((l) =>
+        [c.title, c.category, l.title, l.text, l.note, l.example]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()),
+      ),
+    }))
+    .filter((c) => c.lessons.length);
+  return (
+    <section className="notes">
+      <div className="row">
+        <h1>Topic notes</h1>
+        <button className="link" onClick={() => window.print()}>
+          Print / Save PDF
+        </button>
+      </div>
+      <p>
+        Search for a topic or select a course. Printing includes all matching
+        notes and examples.
+      </p>
+      <div className="row filters">
+        <input
+          type="search"
+          aria-label="Search notes"
+          placeholder="Search notes, e.g. paging"
+          value={query}
+          onChange={(e) => find(e.target.value)}
+        />
+        <select
+          aria-label="Choose course"
+          value={subject}
+          onChange={(e) => choose(e.target.value)}
+        >
+          <option value="">All courses</option>
+          {courses.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+      </div>
+      {!matches.length && (
+        <p>No topic found. Try a different keyword or choose All courses.</p>
+      )}
+      {matches.map((c) => (
+        <section className="box" key={c.id}>
+          <div className="row">
+            <h2>{c.title}</h2>
+            {c.lessons[0].practice?.length > 0 && (
+              <button className="link" onClick={() => practice(c)}>
+                Practice quiz <ArrowRight />
+              </button>
+            )}
+          </div>
+          {c.lessons.map((l, i) => (
+            <article key={i}>
+              <h3>{l.title}</h3>
+              <p>{l.text}</p>
+              <p>
+                <b>Example · </b>
+                {l.example}
+              </p>
+              {l.note && <p className="takeaway">{l.note}</p>}
+            </article>
+          ))}
+        </section>
+      ))}
+    </section>
+  );
+}
+
+function Practice({ course, back }) {
+  const questions = course.lessons.flatMap((l) =>
+    l.practice.map((q) => ({ ...q, topic: l.title })),
+  );
+  const [choices, pick] = state({}),
+    [result, score] = state(null),
+    [waiting, wait] = state(false),
+    [error, message] = state("");
+  async function submit() {
+    wait(true);
+    message("");
+    try {
+      score(
+        await api("practice", {
+          id: course.id,
+          answers: questions.map((_, i) => choices[i]),
+        }),
+      );
+      window.scrollTo(0, 0);
+    } catch (e) {
+      message(e.message);
+    } finally {
+      wait(false);
+    }
+  }
+  return (
+    <section className="practice narrow">
+      <button className="link" onClick={back}>
+        <ArrowLeft />
+        Back
+      </button>
+      <small>PRACTICE QUIZ</small>
+      <h1>{course.title}</h1>
+      {result ? (
+        <section className="example" role="status">
+          <h2>
+            Score · {result.score} / {questions.length}
+          </h2>
+          <p>Review the explanations below.</p>
+          <button
+            className="primary"
+            onClick={() => {
+              pick({});
+              score(null);
+            }}
+          >
+            Try again
+          </button>
+        </section>
+      ) : (
+        <p>
+          Choose one answer per question. Practice scores don’t affect lesson
+          progress.
+        </p>
+      )}
+      {questions.map((q, i) => {
+        const review = result?.review[i];
+        return (
+          <section key={i} className="box">
+            <small>
+              {i + 1} / {questions.length} · {q.topic}
+            </small>
+            <h3>{q.question}</h3>
+            {q.options.map((o, j) => (
+              <button
+                key={j}
+                aria-pressed={choices[i] === j}
+                className={
+                  "option " +
+                  (review?.answer === j
+                    ? "right"
+                    : choices[i] === j
+                      ? review
+                        ? "wrong"
+                        : "active"
+                      : "")
+                }
+                disabled={waiting || !!result}
+                onClick={() => pick({ ...choices, [i]: j })}
+              >
+                {String.fromCharCode(65 + j)}. {o}
+                {choices[i] === j ? " · Your choice" : ""}
+              </button>
+            ))}
+            {review && (
+              <p>
+                <b>
+                  {review.answer === choices[i]
+                    ? "Correct. "
+                    : "Correct answer · " + q.options[review.answer] + ". "}
+                </b>
+                {review.explanation}
+              </p>
+            )}
+          </section>
+        );
+      })}
+      {error && <p role="alert">{error}</p>}
+      {!result ? (
+        <button
+          className="primary"
+          disabled={waiting || Object.keys(choices).length !== questions.length}
+          onClick={submit}
+        >
+          Submit quiz ({Object.keys(choices).length}/{questions.length})
+        </button>
+      ) : (
+        <button className="link" onClick={back}>
+          Back to study
+        </button>
+      )}
+    </section>
+  );
+}
+
 function App() {
+  const [origin, from] = state("Notes");
+  function practice(c) {
+    from(page);
+    select(c.id);
+    open("Practice");
+  }
   const [pending, resume] = state(null);
   const [data, set] = state(null),
-    [page, go] = state("Home"),
+    [page, go] = state(location.hash === "#notes" ? "Notes" : "Home"),
     [modal, show] = state(""),
     [error, err] = state(""),
     [id, select] = state(""),
@@ -104,6 +304,11 @@ function App() {
   function open(p) {
     err("");
     go(p);
+    history.replaceState(
+      null,
+      "",
+      location.pathname + location.search + (p === "Notes" ? "#notes" : ""),
+    );
     filter("");
     window.scrollTo(0, 0);
   }
@@ -144,6 +349,7 @@ function App() {
   const nav = [
     ["Home", LayoutGrid],
     ["My courses", BookOpen],
+    ["Notes", NotebookText],
     ["AI tutor", Sparkles],
   ];
   if (user?.instructor) nav.push(["Create course", Plus]);
@@ -266,7 +472,8 @@ function App() {
               {courses.map(
                 (c, i) =>
                   (page === "Home" || mine.includes(c)) &&
-                  (c.title + " " + c.category)
+                  [c.title, c.category, ...c.lessons.map((l) => l.title)]
+                    .join(" ")
                     .toLowerCase()
                     .includes(search.toLowerCase()) && (
                     <button
@@ -314,6 +521,10 @@ function App() {
             </div>
           </>
         )}
+        {page === "Notes" && <Notes courses={courses} practice={practice} />}
+        {page === "Practice" && (
+          <Practice course={course} back={() => open(origin)} />
+        )}
         {page === "Lesson" && (
           <>
             <button className="link" onClick={() => open("My courses")}>
@@ -333,6 +544,11 @@ function App() {
                     {l.title}
                   </button>
                 ))}
+                {lesson.practice?.length > 0 && (
+                  <button className="link" onClick={() => practice(course)}>
+                    Practice quiz <ArrowRight />
+                  </button>
+                )}
               </aside>
               <article className="box">
                 <h2>{lesson.title}</h2>
@@ -341,6 +557,12 @@ function App() {
                   <b>Worked example</b>
                   <p>{lesson.example}</p>
                 </section>
+                {lesson.note && (
+                  <p className="takeaway">
+                    <b>Revision note · </b>
+                    {lesson.note}
+                  </p>
+                )}
                 <h3>{lesson.question}</h3>
                 {lesson.options.map((o, i) => (
                   <button

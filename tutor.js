@@ -32,7 +32,7 @@ export function retrieve(query, courses) {
     c.lessons.map((l) => ({
       l,
       course: c.title,
-      tokens: words([l.title, l.title, l.text, l.example].join(" ")),
+      tokens: words([l.title, l.title, l.text, l.example, l.note].join(" ")),
     })),
   );
   const terms = [...new Set(words(query))];
@@ -68,7 +68,7 @@ export async function tutor(q, list) {
     };
   const { course, l } = match;
   const source = course + " / " + l.title;
-  const context = l.text + "\n\n" + l.example;
+  const context = l.text + "\n\n" + l.example + (l.note ? "\n\n" + l.note : "");
   if (process.env.OLLAMA_MODEL) {
     try {
       const r = await fetch("http://127.0.0.1:11434/api/generate", {

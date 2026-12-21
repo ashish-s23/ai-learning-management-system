@@ -37,7 +37,7 @@ test("Netlify API with local Blobs server", async (t) => {
       cookie = r.headers.get("set-cookie").split(";")[0];
     return r.json();
   }
-  assert.equal((await call("home")).courses.length, 3);
+  assert.equal((await call("home")).courses.length, 9);
   const account = {
     action: "register",
     name: "Student",

@@ -70,8 +70,47 @@ test("Atlas API", async (t) => {
       await call("auth", { action: "logout" });
       await call("auth", { ...user, action: "login" });
       const data = await call("home");
-      assert.equal(data.courses.length, 4);
+      assert.equal(data.courses.length, 10);
       assert.equal(data.passed.length, 1);
     },
   );
+});
+test("Practice quizzes grade all topics without revealing answers upfront", async (t) => {
+  const server = app.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  const url = "http://127.0.0.1:" + server.address().port + "/api/";
+  const data = await (await fetch(url + "home")).json();
+  const submit = (id, answers) =>
+    fetch(url + "practice", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, answers }),
+    });
+  assert.equal((await submit("course0", [1])).status, 400);
+  assert.equal((await submit("course0", Array(6).fill(3))).status, 400);
+  for (const course of courses) {
+    const questions = course.lessons.flatMap((l) => l.practice);
+    const publicLessons = data.courses.find((c) => c.id === course.id).lessons;
+    assert.equal(questions.length, 6);
+    for (const l of publicLessons) {
+      assert.ok(l.note);
+      for (const p of l.practice)
+        assert.deepEqual(Object.keys(p).sort(), ["options", "question"]);
+    }
+    for (const q of questions) {
+      assert.equal(new Set(q.options).size, 3);
+      assert.ok(q.explanation);
+    }
+    for (const offset of [0, 1]) {
+      const result = await (
+        await submit(
+          course.id,
+          questions.map((q) => (q.answer + offset) % 3),
+        )
+      ).json();
+      assert.equal(result.score, offset ? 0 : 6);
+      assert.equal(result.review.length, 6);
+    }
+  }
 });
