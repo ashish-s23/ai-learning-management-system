@@ -1,4 +1,4 @@
-# Atlas · AI Learning Management System
+# Learnova · AI Learning Management System
 
 A local full-stack learning platform built with React, Express and Node.js. Use MongoDB through Mongoose or start immediately with SQLite.
 
@@ -25,7 +25,7 @@ The catalog includes 108 lessons (12 per course) with checkpoints across data st
 ## Optional configuration
 
 - **MongoDB** — Set MONGODB_URI in .env to your running database. SQLite is the default. Switching stores does not migrate data. Accounts, sessions, courses, enrollments and passes use separate key prefixes in the atlas collection or SQLite docs table.
-- **Generated explanations** — Install and run Ollama locally with a downloaded text model. Set OLLAMA_MODEL to its exact installed name and restart Atlas. The server sends the question and retrieved lesson to the local model on port 11434. Check generated answers against the lesson. Without a model, the tutor uses lexical TF-IDF cosine ranking to return the closest lesson and worked example verbatim. It can miss synonyms. Conversation history lasts until logout or page reload.
+- **Generated explanations** — Install and run Ollama locally with a downloaded text model. Set OLLAMA_MODEL to its exact installed name and restart Learnova. The server sends the question and retrieved lesson to the local model on port 11434. Check generated answers against the lesson. Without a model, the tutor uses lexical TF-IDF cosine ranking to return the closest lesson and worked example verbatim. It can miss synonyms. Conversation history lasts until logout or page reload.
 - **Secrets** — Keep .env, database files and credentials out of Git. The project ignores them by default.
 
 ## Development
@@ -53,3 +53,21 @@ This is a local educational project. Before hosting for multiple users, configur
 Connect the main branch with the repository root as the base directory. The netlify.toml file builds the app, publishes public and routes /api/* through the function in netlify/functions/api.mjs. Deploy through Git so Netlify bundles the function.
 
 The hosted demo uses Netlify Blobs for persistent records unless MONGODB_URI is configured for the function. Existing local SQLite records stay local. Keep INSTRUCTOR_CODE in the Netlify environment if needed. Leave OLLAMA_MODEL unset on Netlify to use lesson search. Local Ollama is only reachable when running the app on the same machine. Use sample accounts for demos.
+
+## Video lessons
+
+Select **Watch video** in a lesson or on the public Notes page. Each of the 108 built-in lessons has a three-part MP4 with synthetic English narration, on-screen text and a clickable transcript. Playback starts on demand. Watching does not affect checkpoint progress. Instructor-created lessons do not automatically receive videos.
+
+### Regenerating media offline
+
+The MP4 files are prebuilt. Normal builds need no model, video encoder or Python installation. To regenerate the media from the repository root, install the separate studio dependencies with `npm install --prefix studio`. In a Python 3.12 virtual environment, install `piper-tts==1.3.0` and `onnxruntime==1.22.1`. Download the [Piper LJ Speech medium model and its adjacent .onnx.json config](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium) outside the repository. The narrator uses a model trained on the public domain LJ Speech dataset. The visuals use Inter and FFmpeg.
+
+Edit studio/lessons.txt in course order. Each lesson uses three lines with a visual cue and narration separated by a vertical bar. Use a new temporary working directory. The renderer skips existing videos, so move any clips being replaced to a backup first.
+
+```sh
+python studio/speak.py /path/to/en_US-ljspeech-medium.onnx /tmp/learnova-audio 012345678
+node studio/render.mjs /tmp/learnova-audio 012345678
+node studio/index.mjs /tmp/learnova-audio
+npm test
+npm run build
+```

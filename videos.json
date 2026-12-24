@@ -1,0 +1,2072 @@
+{
+  "course0": [
+    {
+      "file": "0-0",
+      "title": "Binary search",
+      "duration": 21.785,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Look for twelve in this sorted array. Start with the middle value, eight."
+        },
+        {
+          "start": 5.5,
+          "text": "Twelve is larger, so discard eight and everything to its left. Only two values remain."
+        },
+        {
+          "start": 12.5,
+          "text": "Check the lower middle of the remaining pair. There's twelve, at index three. Each comparison cuts the search space roughly in half."
+        }
+      ]
+    },
+    {
+      "file": "0-1",
+      "title": "Stacks and queues",
+      "duration": 21.018,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine three books arriving in order. A arrives first, then B, then C."
+        },
+        {
+          "start": 6.5,
+          "text": "Stack the books on a desk. The last book placed on top is the first one you can remove."
+        },
+        {
+          "start": 13.25,
+          "text": "Now picture a checkout line. The earliest arrival leaves first. That's why a queue serves A before C."
+        }
+      ]
+    },
+    {
+      "file": "0-2",
+      "title": "Breadth-first search",
+      "duration": 20.482,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Start a breadth first search at A. Mark it visited and put it in a queue."
+        },
+        {
+          "start": 5.75,
+          "text": "Remove A and add both neighbors, B and C. They're each one edge from the start."
+        },
+        {
+          "start": 12,
+          "text": "When B discovers D, add D behind C. The queue visits each layer in order, so D is two edges away."
+        }
+      ]
+    },
+    {
+      "file": "0-3",
+      "title": "Time complexity",
+      "duration": 20.133,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Compare every item in a list of four with every item, including itself. That's sixteen comparisons."
+        },
+        {
+          "start": 8.25,
+          "text": "Double the input size. Each of eight items now needs eight comparisons."
+        },
+        {
+          "start": 14.75,
+          "text": "The work grew by a factor of four. That's the signature of quadratic growth."
+        }
+      ]
+    },
+    {
+      "file": "0-4",
+      "title": "Prefix sums",
+      "duration": 20.473,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose we want the sum of the middle two values. Start a running total at zero."
+        },
+        {
+          "start": 6.5,
+          "text": "Add each item in turn. The total just after the four is eight."
+        },
+        {
+          "start": 11.25,
+          "text": "Subtract the total before the one. The answer is five. Once these totals exist, any range needs only one subtraction."
+        }
+      ]
+    },
+    {
+      "file": "0-5",
+      "title": "Two pointers",
+      "duration": 21.062,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Find two numbers that add up to eleven. In a sorted array, try the endpoints first."
+        },
+        {
+          "start": 6.75,
+          "text": "Nine is too small. Even the biggest number cannot make one work, so move the left pointer."
+        },
+        {
+          "start": 13.75,
+          "text": "Three plus eight hits the target. If the sum were too large, we'd move the right pointer instead."
+        }
+      ]
+    },
+    {
+      "file": "0-6",
+      "title": "Sliding windows",
+      "duration": 19.89,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Find the biggest adjacent pair sum in two, five, one, eight. The first window gives seven."
+        },
+        {
+          "start": 7.75,
+          "text": "Slide right. Subtract the outgoing two and add the incoming one."
+        },
+        {
+          "start": 13.25,
+          "text": "Slide once more. Nine is the largest total, and we never had to sum a whole window again."
+        }
+      ]
+    },
+    {
+      "file": "0-7",
+      "title": "Hash maps",
+      "duration": 22.92,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Can two values in six, two, four make ten? Use a hash map to remember earlier numbers."
+        },
+        {
+          "start": 7.25,
+          "text": "Six needs four, and two needs eight. Neither match has appeared yet, so store both values."
+        },
+        {
+          "start": 15.25,
+          "text": "Four needs six, which is already in the map. Checking before storing prevents using one position twice."
+        }
+      ]
+    },
+    {
+      "file": "0-8",
+      "title": "Linked lists",
+      "duration": 21.689,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Insert B between two linked nodes. If we replace the first link too soon, we could lose the rest of the list."
+        },
+        {
+          "start": 8.5,
+          "text": "First give B a link to the old successor, C. The original list still works."
+        },
+        {
+          "start": 15.25,
+          "text": "Now point A at B. Both links are in place, and no other nodes need to move."
+        }
+      ]
+    },
+    {
+      "file": "0-9",
+      "title": "Recursion and base cases",
+      "duration": 23.442,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "To compute four factorial, multiply four by the answer for three factorial."
+        },
+        {
+          "start": 6.5,
+          "text": "Keep reducing the argument by one. At zero, return one directly. This base case stops recursion."
+        },
+        {
+          "start": 14.5,
+          "text": "As the calls return, multiply by one, then two, three and four. The final answer is twenty four."
+        }
+      ]
+    },
+    {
+      "file": "0-10",
+      "title": "Binary search trees",
+      "duration": 21.364,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Find six in a binary search tree rooted at eight. Since six is smaller, follow the left branch."
+        },
+        {
+          "start": 8,
+          "text": "The next node is three. Six is larger, so now take the right branch."
+        },
+        {
+          "start": 14.25,
+          "text": "We've reached six. The search cost depends on the tree height, which is why a balanced tree helps."
+        }
+      ]
+    },
+    {
+      "file": "0-11",
+      "title": "Dynamic programming",
+      "duration": 22.444,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "How many ways can you climb four stairs using jumps of one or two? Count one way to stay at the start."
+        },
+        {
+          "start": 8,
+          "text": "Each landing can be reached from either of the previous two. Add their counts and save the result."
+        },
+        {
+          "start": 14.5,
+          "text": "The fourth stair has five paths. Saving earlier answers avoids solving the same smaller problem again."
+        }
+      ]
+    }
+  ],
+  "course1": [
+    {
+      "file": "1-0",
+      "title": "Features and labels",
+      "duration": 22.072,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose you're estimating how long a trip will take. Distance and current traffic are known at departure."
+        },
+        {
+          "start": 6.75,
+          "text": "Those inputs are features. The actual number of minutes the trip took is the label we want to predict."
+        },
+        {
+          "start": 14.25,
+          "text": "Including the actual arrival time would give the answer away. Use only inputs available when you make the prediction."
+        }
+      ]
+    },
+    {
+      "file": "1-1",
+      "title": "Training and testing",
+      "duration": 26.449,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine preparing for an exam. Training examples are like practice exercises that teach a model patterns."
+        },
+        {
+          "start": 9,
+          "text": "Use a separate validation set to compare settings. If training scores rise while validation falls, watch for overfitting."
+        },
+        {
+          "start": 18,
+          "text": "Save the test set for a final check. Tuning on that set would make the score less useful for judging new examples."
+        }
+      ]
+    },
+    {
+      "file": "1-2",
+      "title": "Precision and recall",
+      "duration": 24.011,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A filter flags ten messages as spam. Eight really are spam, but there are sixteen spam messages in total."
+        },
+        {
+          "start": 8.5,
+          "text": "Precision asks how many alerts were correct. Divide the eight correct alerts by all ten alerts."
+        },
+        {
+          "start": 16,
+          "text": "Recall asks how much spam we found. We caught eight out of sixteen, so the filter still misses half."
+        }
+      ]
+    },
+    {
+      "file": "1-3",
+      "title": "Regression and classification",
+      "duration": 23.117,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Predicting how many minutes a delivery will take means estimating a quantity. That is regression."
+        },
+        {
+          "start": 6.75,
+          "text": "Change the question to whether the delivery will be late. Now the answer is a category, so use classification."
+        },
+        {
+          "start": 14.75,
+          "text": "Even a number can name a category. A bus route number is a label, because averaging route numbers makes no sense."
+        }
+      ]
+    },
+    {
+      "file": "1-4",
+      "title": "Missing data",
+      "duration": 24.197,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "One value is missing in a new row. Use the known training values to estimate a typical replacement."
+        },
+        {
+          "start": 7.75,
+          "text": "Sort the values and average the middle two. The median is five, even with a large value of one hundred."
+        },
+        {
+          "start": 15.75,
+          "text": "Use that same five for missing validation entries. Learning the replacement from validation data would leak information."
+        }
+      ]
+    },
+    {
+      "file": "1-5",
+      "title": "Feature scaling",
+      "duration": 24.011,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Two features use different units. Standardization measures each value relative to its own mean and standard deviation."
+        },
+        {
+          "start": 9.25,
+          "text": "For a score of seventy, subtract the training mean of fifty. That leaves twenty points above average."
+        },
+        {
+          "start": 17,
+          "text": "Divide by the standard deviation of ten. The score is two standard deviations above the mean."
+        }
+      ]
+    },
+    {
+      "file": "1-6",
+      "title": "Linear regression",
+      "duration": 24.615,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine a line that starts at two and rises three units every time the input increases by one."
+        },
+        {
+          "start": 8,
+          "text": "At an input of four, multiply by three, then add two. The predicted value is fourteen."
+        },
+        {
+          "start": 15.5,
+          "text": "The observed value is sixteen. Subtract the prediction to get a positive residual of two. The line underestimated this example."
+        }
+      ]
+    },
+    {
+      "file": "1-7",
+      "title": "Logistic regression",
+      "duration": 23.974,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Logistic regression turns a score into a probability between zero and one using a sigmoid function."
+        },
+        {
+          "start": 8,
+          "text": "Suppose the probability is zero point seven and our threshold is zero point six. The prediction is positive."
+        },
+        {
+          "start": 16.75,
+          "text": "Raise the threshold to zero point eight. The very same probability now gives a negative prediction."
+        }
+      ]
+    },
+    {
+      "file": "1-8",
+      "title": "Decision trees",
+      "duration": 22.873,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A decision tree starts with a question. Is the planned trip longer than ten kilometers?"
+        },
+        {
+          "start": 6.75,
+          "text": "For a twelve kilometer trip, follow the yes branch. Suppose that branch ends in a leaf labeled long."
+        },
+        {
+          "start": 15.5,
+          "text": "The leaf gives the prediction. Shorter routes might need a second question about traffic before reaching their leaf."
+        }
+      ]
+    },
+    {
+      "file": "1-9",
+      "title": "K-nearest neighbors",
+      "duration": 20.328,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "To label a new point, find the three closest examples with known labels."
+        },
+        {
+          "start": 6.25,
+          "text": "The first neighbor is blue, the second is red and the third is blue. Each gets a vote."
+        },
+        {
+          "start": 13.5,
+          "text": "Blue wins by two votes to one. Changing the scale of a feature can change which points are closest."
+        }
+      ]
+    },
+    {
+      "file": "1-10",
+      "title": "K-means clustering",
+      "duration": 21.216,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Group four points without labels. Start with cluster centers at one and ten."
+        },
+        {
+          "start": 6.25,
+          "text": "Assign each point to the nearest center. One and three go together, while eight and ten form the other group."
+        },
+        {
+          "start": 13.75,
+          "text": "Average each group. Our centers move to two and nine. Repeat the assignment until the groups settle."
+        }
+      ]
+    },
+    {
+      "file": "1-11",
+      "title": "Confusion matrices",
+      "duration": 28.89,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A classifier correctly identifies twelve positive examples and six negative ones. It makes two mistakes."
+        },
+        {
+          "start": 10,
+          "text": "Add the correct counts and divide by twenty. Accuracy is ninety percent, but it hides the kind of mistakes made."
+        },
+        {
+          "start": 19,
+          "text": "A false positive raises a false alarm. A false negative misses a real case. A confusion matrix keeps those counts separate."
+        }
+      ]
+    }
+  ],
+  "course2": [
+    {
+      "file": "2-0",
+      "title": "Routes and methods",
+      "duration": 22.395,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A route combines a method and a path. To read the record for student forty two, use a get request."
+        },
+        {
+          "start": 7.25,
+          "text": "To change just the name, keep the same path but switch to patch and send the new name."
+        },
+        {
+          "start": 13.75,
+          "text": "To create another student, post to the collection. The path identifies the resource and the method describes the action."
+        }
+      ]
+    },
+    {
+      "file": "2-1",
+      "title": "Express middleware",
+      "duration": 22.154,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine a student signup request arriving as raw text. The JSON parser runs before the route."
+        },
+        {
+          "start": 7.25,
+          "text": "A second middleware checks the name. If the input passes, it calls next to hand over control."
+        },
+        {
+          "start": 14.5,
+          "text": "The route can now save the student. If validation fails, send an error instead of continuing to the route."
+        }
+      ]
+    },
+    {
+      "file": "2-2",
+      "title": "Status codes",
+      "duration": 24.232,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "The server creates a new course. A response code of two hundred and one tells the client that creation succeeded."
+        },
+        {
+          "start": 8.5,
+          "text": "Now send malformed input. A four hundred response tells the client to fix the request."
+        },
+        {
+          "start": 15.75,
+          "text": "Finally, ask for a course that does not exist. A four oh four means the requested resource was not found."
+        }
+      ]
+    },
+    {
+      "file": "2-3",
+      "title": "JSON request bodies",
+      "duration": 19.771,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A client sends a student record. The content type header tells the server to interpret the body as JSON."
+        },
+        {
+          "start": 7.75,
+          "text": "The parser reads the year as a number because two is written without quotes."
+        },
+        {
+          "start": 13.25,
+          "text": "Put the same digit inside quotes and it becomes text. Check the type before doing arithmetic."
+        }
+      ]
+    },
+    {
+      "file": "2-4",
+      "title": "Path and query parameters",
+      "duration": 20.319,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Look at a request for course forty two. The course identifier is part of the path."
+        },
+        {
+          "start": 6.25,
+          "text": "Add a question mark followed by a language preference. This is the query string."
+        },
+        {
+          "start": 12,
+          "text": "In Express, read the identifier from route parameters and the preference from the query. Validate both before using them."
+        }
+      ]
+    },
+    {
+      "file": "2-5",
+      "title": "Input validation",
+      "duration": 20.363,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine a quiz accepts only whole scores from zero through one hundred. Ninety one passes both checks."
+        },
+        {
+          "start": 7.75,
+          "text": "One hundred and four is a whole number, but it fails the range check."
+        },
+        {
+          "start": 13,
+          "text": "Six point five is inside the range but fails the integer check. Check both rules before saving."
+        }
+      ]
+    },
+    {
+      "file": "2-6",
+      "title": "CRUD operations",
+      "duration": 24.406,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Create a course by posting its details. Then use the returned identifier to read the saved course."
+        },
+        {
+          "start": 8,
+          "text": "A spelling error appears in the title. Send a patch request with the corrected field to update that record."
+        },
+        {
+          "start": 15.5,
+          "text": "Deleting the record completes the four basic operations. Create, read, update and delete make up the term CRUD."
+        }
+      ]
+    },
+    {
+      "file": "2-7",
+      "title": "Asynchronous handlers",
+      "duration": 23.349,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A student opens a lesson. The handler calls a database function and gets a promise for the result."
+        },
+        {
+          "start": 7.5,
+          "text": "Await pauses this handler until the lookup settles. Other requests can still be served while it waits."
+        },
+        {
+          "start": 14.75,
+          "text": "If the course exists, send its data. Otherwise return a not found response and stop before sending anything else."
+        }
+      ]
+    },
+    {
+      "file": "2-8",
+      "title": "Pagination",
+      "duration": 21.503,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A catalog shows ten courses per page. Which rows should appear on page three?"
+        },
+        {
+          "start": 6.25,
+          "text": "Two complete pages come before this one. Multiply two by ten to skip twenty rows."
+        },
+        {
+          "start": 13.5,
+          "text": "Take the next ten rows. Always keep a consistent sort order so tied entries do not jump between pages."
+        }
+      ]
+    },
+    {
+      "file": "2-9",
+      "title": "Idempotent requests",
+      "duration": 24.16,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose a network timeout makes a client repeat a request. Setting a score to forty twice still leaves forty."
+        },
+        {
+          "start": 9.5,
+          "text": "Now imagine adding ten twice. The second call adds another ten, so the final state changes."
+        },
+        {
+          "start": 17.5,
+          "text": "A request is idempotent when repeating it has the same intended effect as doing it once."
+        }
+      ]
+    },
+    {
+      "file": "2-10",
+      "title": "Error handling",
+      "duration": 22.325,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A database call fails while loading a course. The route needs to pass the error to a central handler."
+        },
+        {
+          "start": 7.75,
+          "text": "Calling next with the error sends control to Express error middleware registered after the routes."
+        },
+        {
+          "start": 14.75,
+          "text": "Return a clear server error to the client. Keep internal diagnostic details in the server logs."
+        }
+      ]
+    },
+    {
+      "file": "2-11",
+      "title": "API integration testing",
+      "duration": 22.699,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Start with isolated test data. Create a course and capture the identifier returned by the application."
+        },
+        {
+          "start": 7.5,
+          "text": "Read that course through its public route. Compare the status and title with the expected values."
+        },
+        {
+          "start": 15,
+          "text": "This checks routing, validation and storage together. Also try invalid input and verify no record is created."
+        }
+      ]
+    }
+  ],
+  "course3": [
+    {
+      "file": "3-0",
+      "title": "Arrays and indexing",
+      "duration": 22.85,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Three values sit next to each other in memory. In a C plus plus array, counting positions starts at zero."
+        },
+        {
+          "start": 8.75,
+          "text": "Index one points to the second value, eight. Direct access jumps straight to this position."
+        },
+        {
+          "start": 16.25,
+          "text": "The last valid index is two. Stop before three to avoid reading beyond the array."
+        }
+      ]
+    },
+    {
+      "file": "3-1",
+      "title": "Functions and references",
+      "duration": 21.594,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine passing four into a function that increases its parameter by one."
+        },
+        {
+          "start": 6.25,
+          "text": "With a value parameter, the function changes a copy to five. The original variable stays four."
+        },
+        {
+          "start": 14,
+          "text": "Add an ampersand to the parameter type. Now the name refers to the original, so the caller sees five."
+        }
+      ]
+    },
+    {
+      "file": "3-2",
+      "title": "Classes and objects",
+      "duration": 22.514,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A class describes a kind of object. Our counter has a private number and a public method to increase it."
+        },
+        {
+          "start": 8.25,
+          "text": "Create two counters. The constructor initializes each object's number to zero."
+        },
+        {
+          "start": 14.5,
+          "text": "Increment the first counter twice. Its value becomes two, while the other object's separate number stays zero."
+        }
+      ]
+    },
+    {
+      "file": "3-3",
+      "title": "Variables and data types",
+      "duration": 23.013,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose you split seven units into two equal parts. The types of your operands decide what division returns."
+        },
+        {
+          "start": 8.25,
+          "text": "With two positive integers, division discards the fractional part. Storing that result in a double is too late."
+        },
+        {
+          "start": 16.5,
+          "text": "Make one operand a floating point value before dividing. Now the result keeps the fraction."
+        }
+      ]
+    },
+    {
+      "file": "3-4",
+      "title": "Conditions and loops",
+      "duration": 21.411,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Let's add the numbers one through four. Initialize a running total to zero."
+        },
+        {
+          "start": 5.75,
+          "text": "Start the counter at one. Test whether it is at most four, add it to the total, then increment it."
+        },
+        {
+          "start": 13.75,
+          "text": "The totals are one, three, six and ten. When the counter becomes five, the loop stops."
+        }
+      ]
+    },
+    {
+      "file": "3-5",
+      "title": "Strings and characters",
+      "duration": 20.923,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Think of a string as an ordered sequence. The first letter in planet has index zero."
+        },
+        {
+          "start": 6.25,
+          "text": "Start at index one and take three characters. The second argument is a count, not an ending index."
+        },
+        {
+          "start": 14.5,
+          "text": "The letters are L, A and N. To include the first letter instead, start at zero."
+        }
+      ]
+    },
+    {
+      "file": "3-6",
+      "title": "Vectors",
+      "duration": 18.74,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A vector can grow as we add elements. This one begins with two values."
+        },
+        {
+          "start": 6.25,
+          "text": "Append seven at the end. The vector now holds three elements."
+        },
+        {
+          "start": 11.5,
+          "text": "Remove the last item. Size falls back to two, but allocated capacity may stay larger."
+        }
+      ]
+    },
+    {
+      "file": "3-7",
+      "title": "Pointers and addresses",
+      "duration": 19.681,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A variable holds a value at a location in memory. Here that value is four."
+        },
+        {
+          "start": 6.75,
+          "text": "The ampersand gives us the address of the variable. Store the address in a pointer."
+        },
+        {
+          "start": 13,
+          "text": "The star follows the pointer back to the object. Writing nine through it changes the original value."
+        }
+      ]
+    },
+    {
+      "file": "3-8",
+      "title": "Constructors and initialization",
+      "duration": 23.858,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A point needs two coordinates. Calling its constructor passes three and five as arguments."
+        },
+        {
+          "start": 7.5,
+          "text": "A member initializer list passes the first argument to the horizontal coordinate and the second to the vertical coordinate."
+        },
+        {
+          "start": 16,
+          "text": "Both fields are ready when the constructor body begins. Initialization follows the order of the member declarations."
+        }
+      ]
+    },
+    {
+      "file": "3-9",
+      "title": "Inheritance and overriding",
+      "duration": 23.466,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A dog is an animal. We model that relationship by deriving a dog class from an animal class."
+        },
+        {
+          "start": 8,
+          "text": "Give the base class a virtual sound method. The derived class overrides it with a bark."
+        },
+        {
+          "start": 14.75,
+          "text": "Even through an animal reference, the call reaches the dog's method. The override keyword helps catch signature mistakes."
+        }
+      ]
+    },
+    {
+      "file": "3-10",
+      "title": "STL sorting and iterators",
+      "duration": 21.12,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Sort only the first three items of this vector. Start the range at the first position."
+        },
+        {
+          "start": 6.5,
+          "text": "The ending iterator sits just after the items we want. The fourth item is excluded."
+        },
+        {
+          "start": 13.25,
+          "text": "The first three values are in ascending order. To sort everything, use the vector's end iterator instead."
+        }
+      ]
+    },
+    {
+      "file": "3-11",
+      "title": "Maps and sets",
+      "duration": 20.502,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose we need to track which numbers appeared, and how many times each occurred."
+        },
+        {
+          "start": 6,
+          "text": "A set keeps distinct keys. Inserting five a second time leaves the set unchanged."
+        },
+        {
+          "start": 12.75,
+          "text": "A map can associate each key with a count. Increment the count on every visit, including duplicates."
+        }
+      ]
+    }
+  ],
+  "course4": [
+    {
+      "file": "4-0",
+      "title": "Lists and slicing",
+      "duration": 19.344,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "We want the middle two elements of this Python list. Start counting at index zero."
+        },
+        {
+          "start": 6.25,
+          "text": "Start at one and stop before three. That includes indices one and two."
+        },
+        {
+          "start": 12.5,
+          "text": "The slice returns a new list containing seven and nine. The original four elements are still there."
+        }
+      ]
+    },
+    {
+      "file": "4-1",
+      "title": "Loops and ranges",
+      "duration": 20.575,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Read the arguments as start, stop and step. Start at one and add two each time."
+        },
+        {
+          "start": 7.25,
+          "text": "The loop visits one, three and five. Seven would go beyond the stopping point."
+        },
+        {
+          "start": 14,
+          "text": "Add the visited numbers to get nine. Remember, the stop value itself is excluded."
+        }
+      ]
+    },
+    {
+      "file": "4-2",
+      "title": "Dictionaries and counting",
+      "duration": 20.412,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "How often does each letter occur in banana? Use one dictionary entry per distinct letter."
+        },
+        {
+          "start": 7,
+          "text": "Look up each letter's previous count. Use zero if the letter is missing, then add one and save it."
+        },
+        {
+          "start": 14.5,
+          "text": "Three keys account for all six letters. Add the counts together to check your answer."
+        }
+      ]
+    },
+    {
+      "file": "4-3",
+      "title": "Python strings",
+      "duration": 21.294,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose a user types a name with extra spaces and mixed case. Clean it before comparing names."
+        },
+        {
+          "start": 7.75,
+          "text": "Strip removes surrounding whitespace. The letters themselves keep their original case."
+        },
+        {
+          "start": 14.25,
+          "text": "Convert to lowercase next. Strings are immutable, so save the new result if you want to keep it."
+        }
+      ]
+    },
+    {
+      "file": "4-4",
+      "title": "Conditionals and truth values",
+      "duration": 18.758,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Test a score of seventy five against two cutoffs, ninety and sixty."
+        },
+        {
+          "start": 5.75,
+          "text": "The first condition fails, so Python moves on to the next branch."
+        },
+        {
+          "start": 11.5,
+          "text": "The second condition succeeds. Python runs that branch and skips the remaining alternatives."
+        }
+      ]
+    },
+    {
+      "file": "4-5",
+      "title": "Functions and return values",
+      "duration": 21.074,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "We want a reusable way to square a number. Calling the function binds four to its parameter."
+        },
+        {
+          "start": 7.25,
+          "text": "The function multiplies four by itself. Return sends sixteen back to the caller."
+        },
+        {
+          "start": 13.75,
+          "text": "Now the caller can add one. Printing the number inside the function alone would not supply that return value."
+        }
+      ]
+    },
+    {
+      "file": "4-6",
+      "title": "Tuples and unpacking",
+      "duration": 20.061,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A tuple groups two coordinates in order. Its positions cannot be reassigned."
+        },
+        {
+          "start": 6.5,
+          "text": "Unpacking gives the first coordinate to the first variable and the second coordinate to the second."
+        },
+        {
+          "start": 12.5,
+          "text": "Python evaluates the right side first. The names swap values without modifying the original tuple."
+        }
+      ]
+    },
+    {
+      "file": "4-7",
+      "title": "Sets and membership",
+      "duration": 18.578,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Two groups share some members. Which members belong to both groups?"
+        },
+        {
+          "start": 5.5,
+          "text": "Intersection keeps only shared elements. Two and three occur in both sets."
+        },
+        {
+          "start": 12,
+          "text": "Difference keeps members of the first set that the second lacks. Only one remains."
+        }
+      ]
+    },
+    {
+      "file": "4-8",
+      "title": "List comprehensions",
+      "duration": 22.525,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A list comprehension can combine filtering with a calculation. Start with numbers zero through five."
+        },
+        {
+          "start": 7.75,
+          "text": "Keep numbers whose remainder after division by two is zero. That leaves zero, two and four."
+        },
+        {
+          "start": 14.75,
+          "text": "Square each remaining number to build the result. The filter selects inputs and the expression transforms them."
+        }
+      ]
+    },
+    {
+      "file": "4-9",
+      "title": "Exceptions",
+      "duration": 21.527,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Suppose a program expects digits but receives the word ten. Integer conversion cannot parse it."
+        },
+        {
+          "start": 7.5,
+          "text": "Python raises a value error. A matching exception handler can ask the user for digits."
+        },
+        {
+          "start": 14,
+          "text": "A finally block runs when control leaves the statement. Use it for cleanup that should happen even after an error."
+        }
+      ]
+    },
+    {
+      "file": "4-10",
+      "title": "Reading and writing files",
+      "duration": 22.673,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "To add a line to an existing file, open it inside a with block and choose the mode carefully."
+        },
+        {
+          "start": 7.75,
+          "text": "Append mode keeps the old content and writes at the end. Write mode would first truncate the file."
+        },
+        {
+          "start": 15,
+          "text": "Leaving the block closes the file automatically. A newline keeps the next entry on a separate line."
+        }
+      ]
+    },
+    {
+      "file": "4-11",
+      "title": "Classes and instance methods",
+      "duration": 22.072,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A class can initialize a separate score for each player. Both players start at zero."
+        },
+        {
+          "start": 6.75,
+          "text": "A method adds three to the score of the object receiving the call. Call it twice on the first player."
+        },
+        {
+          "start": 14.75,
+          "text": "The first player reaches six. The second remains at zero because each instance stores its own score."
+        }
+      ]
+    }
+  ],
+  "course5": [
+    {
+      "file": "5-0",
+      "title": "Primary and foreign keys",
+      "duration": 25.17,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Give each student a unique identifier. This primary key tells two students apart even if their names match."
+        },
+        {
+          "start": 8.75,
+          "text": "An enrollment uses a foreign key to point to an existing student. One student can have many enrollments."
+        },
+        {
+          "start": 17.5,
+          "text": "Make the student and course identifiers a composite key to prevent duplicate enrollment in the same course."
+        }
+      ]
+    },
+    {
+      "file": "5-1",
+      "title": "SQL joins",
+      "duration": 22.13,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Two customers visit a store. The first has two orders and the second has none."
+        },
+        {
+          "start": 6.25,
+          "text": "An inner join produces one row per matching pair. Only the first customer matches, giving two rows."
+        },
+        {
+          "start": 14.5,
+          "text": "A left join keeps the second customer as well. The order fields are null, giving three rows altogether."
+        }
+      ]
+    },
+    {
+      "file": "5-2",
+      "title": "Grouping and aggregates",
+      "duration": 25.871,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine counting active students in each department. First filter individual rows to keep active students."
+        },
+        {
+          "start": 8.5,
+          "text": "Group the remaining rows by department. Suppose computer science has three and information technology has one."
+        },
+        {
+          "start": 17,
+          "text": "Keep groups with at least two students. Only computer science remains. Having filters groups after aggregation."
+        }
+      ]
+    },
+    {
+      "file": "5-3",
+      "title": "SELECT and filtering",
+      "duration": 21.666,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Find students with marks of at least seventy five. Choose names as the output column."
+        },
+        {
+          "start": 6.75,
+          "text": "The condition compares each score with the cutoff. Seventy four fails and seventy five passes."
+        },
+        {
+          "start": 14.5,
+          "text": "Return the two matching names. Using strictly greater than would exclude the student right on the cutoff."
+        }
+      ]
+    },
+    {
+      "file": "5-4",
+      "title": "Ordering and limiting results",
+      "duration": 21.515,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Three students compete for two places. Start by sorting their marks from largest to smallest."
+        },
+        {
+          "start": 7.25,
+          "text": "Two scores tie at ninety two. Use the student identifier as a second sorting key."
+        },
+        {
+          "start": 14.25,
+          "text": "Return the first two rows. A unique tie breaker keeps their order consistent across requests."
+        }
+      ]
+    },
+    {
+      "file": "5-5",
+      "title": "NULL and missing values",
+      "duration": 25.114,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A recorded zero and a missing score have different meanings. Zero is known, while null means no score is available."
+        },
+        {
+          "start": 8.75,
+          "text": "To find missing scores, test with is null. An ordinary equality comparison with null gives an unknown result."
+        },
+        {
+          "start": 17,
+          "text": "For a report, the coalesce function can display zero instead. The underlying missing value remains unchanged."
+        }
+      ]
+    },
+    {
+      "file": "5-6",
+      "title": "Database normalization",
+      "duration": 21.724,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine a course title copied into a hundred enrollment records. A rename now requires a hundred updates."
+        },
+        {
+          "start": 7.75,
+          "text": "Store the title once in a courses table. Give each course a unique identifier."
+        },
+        {
+          "start": 13.75,
+          "text": "Each enrollment now points to the course by identifier. A single edit changes the title everywhere the tables are joined."
+        }
+      ]
+    },
+    {
+      "file": "5-7",
+      "title": "Indexes",
+      "duration": 25.753,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A student table contains ten thousand rows. Finding one email by scanning every row can take many comparisons."
+        },
+        {
+          "start": 8.75,
+          "text": "An index organizes email values and points to matching rows. The database can use it to narrow a search."
+        },
+        {
+          "start": 17.5,
+          "text": "Every new student also updates the index. Faster lookups come with extra storage and work on writes."
+        }
+      ]
+    },
+    {
+      "file": "5-8",
+      "title": "Transactions and ACID",
+      "duration": 20.586,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Booking a classroom takes two changes. Reserve the room and create a booking record."
+        },
+        {
+          "start": 6.75,
+          "text": "Imagine the record fails to save. A rollback cancels the reservation so the room remains available."
+        },
+        {
+          "start": 14,
+          "text": "If both steps work, commit them together. This all or nothing behavior is called atomicity."
+        }
+      ]
+    },
+    {
+      "file": "5-9",
+      "title": "Subqueries",
+      "duration": 20.482,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Which marks are above the class average? Break the question into two queries."
+        },
+        {
+          "start": 6,
+          "text": "The inner query adds the three marks and divides by three. It returns a single value of seventy."
+        },
+        {
+          "start": 13.5,
+          "text": "The outer query compares every mark with seventy. Only ninety is strictly above the average."
+        }
+      ]
+    },
+    {
+      "file": "5-10",
+      "title": "Views",
+      "duration": 24.452,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A dashboard repeatedly asks for active courses. Give that query a name by creating a view."
+        },
+        {
+          "start": 8,
+          "text": "The view selects only identifiers and titles from rows marked active. Other columns stay out of the output."
+        },
+        {
+          "start": 15.5,
+          "text": "When the base data changes, a regular view reflects the change on the next query. A materialized result needs refreshing."
+        }
+      ]
+    },
+    {
+      "file": "5-11",
+      "title": "Window functions",
+      "duration": 24.403,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "We need to rank students inside each department while keeping a separate row for every student."
+        },
+        {
+          "start": 7.5,
+          "text": "Partition the rows by department. Within each partition, order by marks and break ties by identifier."
+        },
+        {
+          "start": 16,
+          "text": "Row numbering starts at one in each department. Unlike a grouped summary, the window function keeps every student's row."
+        }
+      ]
+    }
+  ],
+  "course6": [
+    {
+      "file": "6-0",
+      "title": "Processes and threads",
+      "duration": 23.712,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Think of a running editor as a process. Its threads share the same code and heap, but have separate stacks."
+        },
+        {
+          "start": 8.75,
+          "text": "Two threads read a shared counter at five. Each adds one and writes six. One increment disappears."
+        },
+        {
+          "start": 17,
+          "text": "Protect the whole update with a mutex. The second thread now reads six and writes seven."
+        }
+      ]
+    },
+    {
+      "file": "6-1",
+      "title": "CPU scheduling",
+      "duration": 24.652,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A job arrives at time one. Another job keeps the processor busy until time four. Our job finishes at seven."
+        },
+        {
+          "start": 10,
+          "text": "Turnaround time measures the entire stay in the system. Subtract arrival from completion to get six."
+        },
+        {
+          "start": 17.25,
+          "text": "Three units were spent on the processor. With no other delays, the remaining three units were waiting time."
+        }
+      ]
+    },
+    {
+      "file": "6-2",
+      "title": "Paging and virtual memory",
+      "duration": 24.322,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Translate virtual address twenty one hundred using pages of one thousand and twenty four bytes."
+        },
+        {
+          "start": 7.25,
+          "text": "Two whole pages fit before the address, leaving an offset of fifty two. Look up page two in the page table."
+        },
+        {
+          "start": 16.5,
+          "text": "Suppose page two maps to frame five. Keep the same offset and add it to the frame's starting address."
+        }
+      ]
+    },
+    {
+      "file": "6-3",
+      "title": "Kernel and system calls",
+      "duration": 22.328,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A program wants bytes from a file. Reading a device directly requires privileges the application does not have."
+        },
+        {
+          "start": 8.25,
+          "text": "A system call enters the kernel. It checks the file descriptor and performs the requested work."
+        },
+        {
+          "start": 15.25,
+          "text": "The kernel returns a result to the caller. Changing privilege mode need not mean changing processes."
+        }
+      ]
+    },
+    {
+      "file": "6-4",
+      "title": "Process states",
+      "duration": 20.818,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A ready process has everything it needs except processor time. The scheduler picks it to run."
+        },
+        {
+          "start": 7,
+          "text": "The process requests disk input and must wait. Another ready task can take the processor."
+        },
+        {
+          "start": 13.5,
+          "text": "When the input finishes, the task becomes ready again. It runs after the scheduler selects it."
+        }
+      ]
+    },
+    {
+      "file": "6-5",
+      "title": "Context switching",
+      "duration": 24.034,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A timer interrupts task A. To let task B run, the operating system must preserve where A stopped."
+        },
+        {
+          "start": 8.5,
+          "text": "Save the registers and program counter of the first task. Load the saved state of the second."
+        },
+        {
+          "start": 15.25,
+          "text": "The second task resumes its own instructions. Frequent switches use processor time that could otherwise do useful work."
+        }
+      ]
+    },
+    {
+      "file": "6-6",
+      "title": "Round robin scheduling",
+      "duration": 24.409,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Two jobs share a processor. The first needs five units, the second needs two. Give each turn two units."
+        },
+        {
+          "start": 9,
+          "text": "The first job runs for two units and rejoins the queue. The second job takes its turn and finishes at four."
+        },
+        {
+          "start": 17.25,
+          "text": "Only the first job remains. It runs for two units and then one more, finishing at seven."
+        }
+      ]
+    },
+    {
+      "file": "6-7",
+      "title": "Mutexes and semaphores",
+      "duration": 22.688,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A lab has three printers. A counting semaphore starts with one permit for each available printer."
+        },
+        {
+          "start": 7.5,
+          "text": "Three tasks take a permit each. A fourth task must wait because none are left."
+        },
+        {
+          "start": 13.75,
+          "text": "Returning a permit lets another task proceed. For exclusive ownership of a single critical section, consider a mutex."
+        }
+      ]
+    },
+    {
+      "file": "6-8",
+      "title": "Deadlock",
+      "duration": 22.922,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Task A holds the first lock and needs a second one. Task B already has that second lock."
+        },
+        {
+          "start": 7.5,
+          "text": "Now task B asks for the first lock. Each task waits for the other. This cycle creates a deadlock."
+        },
+        {
+          "start": 15.5,
+          "text": "Require every task to take the locks in the same order. That breaks the possibility of circular wait here."
+        }
+      ]
+    },
+    {
+      "file": "6-9",
+      "title": "Page replacement",
+      "duration": 23.433,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Two frames hold pages A and B. We access A again, then C arrives. Which page should leave?"
+        },
+        {
+          "start": 8.75,
+          "text": "First in, first out removes the earliest arrival. A was loaded first, even though it was just used."
+        },
+        {
+          "start": 16.25,
+          "text": "Least recently used looks at the latest access instead. B has been idle longer, so it leaves."
+        }
+      ]
+    },
+    {
+      "file": "6-10",
+      "title": "Memory fragmentation",
+      "duration": 24.85,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A six kilobyte request receives an eight kilobyte block. Two kilobytes are wasted inside it. That's internal fragmentation."
+        },
+        {
+          "start": 9.5,
+          "text": "Now consider two separate free gaps of three and four kilobytes. Seven kilobytes are available in total."
+        },
+        {
+          "start": 17.75,
+          "text": "Neither gap fits one contiguous request for six kilobytes. This is external fragmentation."
+        }
+      ]
+    },
+    {
+      "file": "6-11",
+      "title": "Disk scheduling",
+      "duration": 24.455,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A disk head starts at track fifty. Pending requests are at eighty, forty five and sixty. Pick the nearest first."
+        },
+        {
+          "start": 8.75,
+          "text": "Move five tracks to forty five. Now sixty is closer than eighty, so travel another fifteen tracks."
+        },
+        {
+          "start": 17.75,
+          "text": "Finish at eighty. The last move adds twenty, bringing total head travel to forty tracks."
+        }
+      ]
+    }
+  ],
+  "course7": [
+    {
+      "file": "7-0",
+      "title": "Network layers",
+      "duration": 25.03,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "When you open a page over a traditional web connection, the browser creates a request describing what it wants."
+        },
+        {
+          "start": 7.75,
+          "text": "The transport layer uses ports to deliver data to a process. The network layer adds addresses for routing between networks."
+        },
+        {
+          "start": 17,
+          "text": "The link layer carries the packet inside a frame to the next hop. Each layer handles one part of delivery."
+        }
+      ]
+    },
+    {
+      "file": "7-1",
+      "title": "TCP and UDP",
+      "duration": 24.928,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine downloading a file. Every byte must arrive in order. Missing bytes can make the file unusable."
+        },
+        {
+          "start": 8,
+          "text": "The transmission control protocol uses acknowledgments and retransmissions to deliver an ordered byte stream."
+        },
+        {
+          "start": 15.5,
+          "text": "A live audio application might prefer to skip late packets. User datagram protocol leaves recovery and ordering to the application."
+        }
+      ]
+    },
+    {
+      "file": "7-2",
+      "title": "DNS and caching",
+      "duration": 21.26,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A browser needs an address for a domain name. A resolver looks up a matching record and can cache the answer."
+        },
+        {
+          "start": 8,
+          "text": "The record has a lifetime of three hundred seconds. Another request arrives ninety seconds later."
+        },
+        {
+          "start": 14.75,
+          "text": "The cached answer has two hundred and ten seconds left. Reusing it can save a network lookup."
+        }
+      ]
+    },
+    {
+      "file": "7-3",
+      "title": "IPv4 addresses",
+      "duration": 23.558,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "An internet protocol version four address has four decimal groups. Each group represents eight bits."
+        },
+        {
+          "start": 7.75,
+          "text": "Four groups give thirty two bits. Each group can represent values from zero through two hundred and fifty five."
+        },
+        {
+          "start": 16.75,
+          "text": "A prefix of twenty four leaves eight bits for the host portion. A longer prefix would leave fewer."
+        }
+      ]
+    },
+    {
+      "file": "7-4",
+      "title": "Subnetting",
+      "duration": 24,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "How many addresses fit in a network with a prefix of twenty six? Subtract that prefix from thirty two."
+        },
+        {
+          "start": 8.75,
+          "text": "Six bits are free to vary. Two choices for each bit give sixty four possible addresses."
+        },
+        {
+          "start": 15.75,
+          "text": "For this conventional subnet, reserve the network and broadcast addresses. Sixty two remain for hosts."
+        }
+      ]
+    },
+    {
+      "file": "7-5",
+      "title": "Switches and routers",
+      "duration": 25.207,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A laptop sends a frame on the local network. A switch uses the destination hardware address to forward it."
+        },
+        {
+          "start": 8,
+          "text": "For a destination outside the subnet, the laptop sends its frame to the gateway. The router examines the destination network address."
+        },
+        {
+          "start": 17.5,
+          "text": "At the next link, the frame addresses change. The packet normally keeps its final destination address."
+        }
+      ]
+    },
+    {
+      "file": "7-6",
+      "title": "ARP and local delivery",
+      "duration": 23.965,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A laptop needs to send a packet to a distant website. The first local hop is the gateway."
+        },
+        {
+          "start": 7,
+          "text": "Address resolution finds the gateway's hardware address from its local network address. The remote server is outside this link."
+        },
+        {
+          "start": 16,
+          "text": "The laptop remembers the mapping for later frames. It can reuse the result instead of asking again every time."
+        }
+      ]
+    },
+    {
+      "file": "7-7",
+      "title": "DHCP configuration",
+      "duration": 23.326,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A laptop joins a network and asks for configuration. A server offers an available address."
+        },
+        {
+          "start": 7.5,
+          "text": "The laptop requests the selected offer. The server confirms the assignment and provides a lease period."
+        },
+        {
+          "start": 14.5,
+          "text": "Remember the four stages as discover, offer, request and acknowledge. The lease allows temporary use of the address."
+        }
+      ]
+    },
+    {
+      "file": "7-8",
+      "title": "HTTP requests and responses",
+      "duration": 23.396,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A browser asks for a catalog. The method describes the action and the path names the resource."
+        },
+        {
+          "start": 7.75,
+          "text": "The server responds with a status code indicating success. The content type header describes the data format."
+        },
+        {
+          "start": 15.5,
+          "text": "The response body carries the actual list. The client reads the data and renders a card for each course."
+        }
+      ]
+    },
+    {
+      "file": "7-9",
+      "title": "Bandwidth and latency",
+      "duration": 22.119,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Estimate the transmission time for one decimal megabyte. Multiply the bytes by eight to convert to bits."
+        },
+        {
+          "start": 7.75,
+          "text": "At two megabits per second, divide eight by two. Transmission takes four seconds without overhead."
+        },
+        {
+          "start": 14.75,
+          "text": "Propagation and queueing can add time. Bandwidth tells you the rate, while latency describes delay."
+        }
+      ]
+    },
+    {
+      "file": "7-10",
+      "title": "Packet switching",
+      "duration": 23.233,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A network divides a large message into smaller packets. Different transfers can share one link."
+        },
+        {
+          "start": 7.25,
+          "text": "When packets arrive faster than a link can send them, they wait in a queue. A burst means a longer wait."
+        },
+        {
+          "start": 15,
+          "text": "If the buffer fills, more packets may be dropped. Traffic levels explain why delays can vary on the same path."
+        }
+      ]
+    },
+    {
+      "file": "7-11",
+      "title": "TCP flow control",
+      "duration": 22.096,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A receiver advertises room for six kilobytes. The sender must avoid overwhelming that receiver."
+        },
+        {
+          "start": 7.5,
+          "text": "Suppose four kilobytes have been sent but remain unacknowledged. They already occupy part of the window."
+        },
+        {
+          "start": 15,
+          "text": "Only two more kilobytes fit under this limit. Network congestion may restrict the sender further."
+        }
+      ]
+    }
+  ],
+  "course8": [
+    {
+      "file": "8-0",
+      "title": "Cloud service models",
+      "duration": 26.678,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Imagine hosting a learning app. Rent a virtual machine and manage its operating system yourself. That's infrastructure as a service."
+        },
+        {
+          "start": 9.25,
+          "text": "Move to a managed runtime and deploy your code. The provider handles the runtime. That's platform as a service."
+        },
+        {
+          "start": 18.25,
+          "text": "Open a finished online document editor. You're using software as a service. The key difference is what you manage."
+        }
+      ]
+    },
+    {
+      "file": "8-1",
+      "title": "Scaling and load balancing",
+      "duration": 22.639,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "More students join a course. Adding memory to one existing server is vertical scaling."
+        },
+        {
+          "start": 6.5,
+          "text": "Adding extra servers is horizontal scaling. A load balancer shares requests among healthy instances."
+        },
+        {
+          "start": 14.25,
+          "text": "Four servers handling a hundred requests each could handle four hundred per second, if no shared bottleneck gets in the way."
+        }
+      ]
+    },
+    {
+      "file": "8-2",
+      "title": "Cloud storage types",
+      "duration": 26.893,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A student uploads a photo. Store it under a key so the application can retrieve that individual object."
+        },
+        {
+          "start": 8.75,
+          "text": "A virtual machine needs a boot disk. Block storage provides a disk-like volume for the operating system."
+        },
+        {
+          "start": 16.75,
+          "text": "A team needs shared folders and paths. File storage fits this access pattern. Choose storage based on how you read and write."
+        }
+      ]
+    },
+    {
+      "file": "8-3",
+      "title": "Cloud deployment models",
+      "duration": 25.37,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A cloud provider offers infrastructure to many customers. Each customer can rent capacity on demand."
+        },
+        {
+          "start": 8,
+          "text": "A college instead reserves its own cloud for one organization. Students and staff share this private environment."
+        },
+        {
+          "start": 16.25,
+          "text": "Connect the college cloud to public capacity during exams. When the two environments work together, that design is hybrid."
+        }
+      ]
+    },
+    {
+      "file": "8-4",
+      "title": "Virtual machines",
+      "duration": 23.593,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A physical host has thirty two gigabytes of memory. Reserve four for the host itself."
+        },
+        {
+          "start": 6.5,
+          "text": "A hypervisor presents resources to guest machines. Give each of three guests eight gigabytes, for a total of twenty four."
+        },
+        {
+          "start": 15.5,
+          "text": "That leaves four gigabytes unassigned. Each guest has its own operating system and needs a resource budget."
+        }
+      ]
+    },
+    {
+      "file": "8-5",
+      "title": "Containers and images",
+      "duration": 23.28,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "An image packages application files and dependencies. Think of it as a reusable template."
+        },
+        {
+          "start": 7.25,
+          "text": "Start three containers from that image. Each instance can run separate processes while sharing the host kernel."
+        },
+        {
+          "start": 15.5,
+          "text": "Replacing a container can discard local changes. Keep lasting records in a persistent volume or database."
+        }
+      ]
+    },
+    {
+      "file": "8-6",
+      "title": "Serverless functions",
+      "duration": 23.091,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "When a student submits a quiz, a web request triggers a function. The provider manages the machine running it."
+        },
+        {
+          "start": 8.5,
+          "text": "The function validates choices, compares them with the answer key and returns a score."
+        },
+        {
+          "start": 15,
+          "text": "The next request could run on another machine. Save lasting progress in a persistent store instead of a local variable."
+        }
+      ]
+    },
+    {
+      "file": "8-7",
+      "title": "Regions and availability zones",
+      "duration": 26.229,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A region covers a geographic area. Inside it, availability zones separate infrastructure into different failure domains."
+        },
+        {
+          "start": 9.5,
+          "text": "Run a copy of the course service in each zone. If one fails, route requests to the healthy copy."
+        },
+        {
+          "start": 17.25,
+          "text": "The surviving copy still needs capacity and data access. A shared database in the failed zone could stop both copies."
+        }
+      ]
+    },
+    {
+      "file": "8-8",
+      "title": "Backups and disaster recovery",
+      "duration": 24.06,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A service fails at ten. The last usable backup is from nine forty five. Fifteen minutes of data may be missing."
+        },
+        {
+          "start": 8.5,
+          "text": "Service returns at ten forty. The outage lasted forty minutes, separate from the data gap."
+        },
+        {
+          "start": 15.5,
+          "text": "The recovery point objective limits acceptable data loss in time. The recovery time objective sets the target for restoring service."
+        }
+      ]
+    },
+    {
+      "file": "8-9",
+      "title": "Caching and CDNs",
+      "duration": 24.952,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A class opens the same diagram. The first request reaches a nearby edge server with no cached copy."
+        },
+        {
+          "start": 7.75,
+          "text": "The edge retrieves the diagram from the origin. If caching is allowed, it saves a copy for later requests."
+        },
+        {
+          "start": 16,
+          "text": "The next student can receive the image directly from that edge. A versioned filename helps distribute a changed diagram."
+        }
+      ]
+    },
+    {
+      "file": "8-10",
+      "title": "Monitoring and observability",
+      "duration": 28.469,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "Students report slow pages. Response time metrics show when the slowdown began and how often it occurs."
+        },
+        {
+          "start": 9.5,
+          "text": "A trace follows one request across services. Eight hundred and fifty milliseconds of a one second request went to the database."
+        },
+        {
+          "start": 18.25,
+          "text": "Inspect the matching log entries to identify the query. Metrics show the trend, traces locate the delay and logs provide details."
+        }
+      ]
+    },
+    {
+      "file": "8-11",
+      "title": "Kubernetes orchestration",
+      "duration": 26.635,
+      "scenes": [
+        {
+          "start": 0,
+          "text": "A Kubernetes deployment asks for four replicas. The scheduler places pods on nodes with available capacity."
+        },
+        {
+          "start": 8.5,
+          "text": "One pod disappears. The controller compares three remaining replicas with the desired four and requests a replacement."
+        },
+        {
+          "start": 17.25,
+          "text": "A service gives clients a stable address even as the individual pods change. Clients do not need to track each replacement."
+        }
+      ]
+    }
+  ]
+}

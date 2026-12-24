@@ -1,4 +1,5 @@
 import React, { useState as state, useEffect } from "react";
+import LessonVideo from "./LessonVideo.jsx";
 import { createRoot } from "react-dom/client";
 import {
   NotebookText,
@@ -136,7 +137,10 @@ function Notes({ courses, practice }) {
           </div>
           {c.lessons.map((l, i) => (
             <article key={i}>
-              <h3>{l.title}</h3>
+              <div className="row topicLine">
+                <h3>{l.title}</h3>
+                <LessonVideo compact course={c.id} lesson={l} />
+              </div>
               <p>{l.text}</p>
               <p>
                 <b>Example · </b>
@@ -371,7 +375,7 @@ function App() {
     filter("");
     window.scrollTo(0, 0);
   }
-  if (!data) return <main>{error || "Opening Atlas…"}</main>;
+  if (!data) return <main>{error || "Opening Learnova…"}</main>;
   const { user, courses, enrolled, passed } = data;
   const mine = courses.filter((c) => enrolled.includes(c.id));
   const done = (c, i) => passed.some((p) => p.id === c.id && p.index === i);
@@ -420,7 +424,7 @@ function App() {
         <div className="bar">
           <button className="brand" onClick={() => open("Home")}>
             <Layers size={30} />
-            Atlas
+            Learnova
           </button>
           <nav>
             {nav.map(([name, Icon]) => (
@@ -627,7 +631,14 @@ function App() {
                 )}
               </aside>
               <article className="box">
-                <h2>{lesson.title}</h2>
+                <div className="row topicLine">
+                  <h2>{lesson.title}</h2>
+                  <LessonVideo
+                    key={lesson.title}
+                    course={course.id}
+                    lesson={lesson}
+                  />
+                </div>
                 <p>{lesson.text}</p>
                 <section className="example">
                   <b>Worked example</b>

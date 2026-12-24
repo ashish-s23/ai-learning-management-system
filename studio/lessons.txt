@@ -1,0 +1,333 @@
+#0
+2, 5, 8, 12, 17|Look for twelve in this sorted array. Start with the middle value, eight.
+12 > 8|Twelve is larger, so discard eight and everything to its left. Only two values remain.
+[12, 17] → 12|Check the lower middle of the remaining pair. There's twelve, at index three. Each comparison cuts the search space roughly in half.
+A → B → C|Imagine three books arriving in order. A arrives first, then B, then C.
+Stack → C|Stack the books on a desk. The last book placed on top is the first one you can remove.
+Queue → A|Now picture a checkout line. The earliest arrival leaves first. That's why a queue serves A before C.
+A → B, C|Start a breadth first search at A. Mark it visited and put it in a queue.
+[B, C]|Remove A and add both neighbors, B and C. They're each one edge from the start.
+A → B → D|When B discovers D, add D behind C. The queue visits each layer in order, so D is two edges away.
+4 × 4 = 16|Compare every item in a list of four with every item, including itself. That's sixteen comparisons.
+8 × 8 = 64|Double the input size. Each of eight items now needs eight comparisons.
+O(n²)|The work grew by a factor of four. That's the signature of quadratic growth.
+3, 1, 4, 2|Suppose we want the sum of the middle two values. Start a running total at zero.
+0, 3, 4, 8, 10|Add each item in turn. The total just after the four is eight.
+8 − 3 = 5|Subtract the total before the one. The answer is five. Once these totals exist, any range needs only one subtraction.
+[1, 3, 6, 8]|Find two numbers that add up to eleven. In a sorted array, try the endpoints first.
+1 + 8 = 9|Nine is too small. Even the biggest number cannot make one work, so move the left pointer.
+3 + 8 = 11|Three plus eight hits the target. If the sum were too large, we'd move the right pointer instead.
+[2, 5] → 7|Find the biggest adjacent pair sum in two, five, one, eight. The first window gives seven.
+7 − 2 + 1 = 6|Slide right. Subtract the outgoing two and add the incoming one.
+6 − 5 + 8 = 9|Slide once more. Nine is the largest total, and we never had to sum a whole window again.
+Target = 10|Can two values in six, two, four make ten? Use a hash map to remember earlier numbers.
+Seen → 6, 2|Six needs four, and two needs eight. Neither match has appeared yet, so store both values.
+10 − 4 = 6|Four needs six, which is already in the map. Checking before storing prevents using one position twice.
+A → C|Insert B between two linked nodes. If we replace the first link too soon, we could lose the rest of the list.
+B.next = C|First give B a link to the old successor, C. The original list still works.
+A → B → C|Now point A at B. Both links are in place, and no other nodes need to move.
+4! = 4 × 3!|To compute four factorial, multiply four by the answer for three factorial.
+0! = 1|Keep reducing the argument by one. At zero, return one directly. This base case stops recursion.
+1 → 2 → 6 → 24|As the calls return, multiply by one, then two, three and four. The final answer is twenty four.
+Root = 8|Find six in a binary search tree rooted at eight. Since six is smaller, follow the left branch.
+3 < 6|The next node is three. Six is larger, so now take the right branch.
+8 → 3 → 6|We've reached six. The search cost depends on the tree height, which is why a balanced tree helps.
+1 or 2 steps|How many ways can you climb four stairs using jumps of one or two? Count one way to stay at the start.
+1, 1, 2, 3|Each landing can be reached from either of the previous two. Add their counts and save the result.
+3 + 2 = 5|The fourth stair has five paths. Saving earlier answers avoids solving the same smaller problem again.
+#1
+Distance + traffic|Suppose you're estimating how long a trip will take. Distance and current traffic are known at departure.
+Features → minutes|Those inputs are features. The actual number of minutes the trip took is the label we want to predict.
+Before departure|Including the actual arrival time would give the answer away. Use only inputs available when you make the prediction.
+Training → fit|Imagine preparing for an exam. Training examples are like practice exercises that teach a model patterns.
+Validation → tune|Use a separate validation set to compare settings. If training scores rise while validation falls, watch for overfitting.
+Test → evaluate|Save the test set for a final check. Tuning on that set would make the score less useful for judging new examples.
+8 correct alerts|A filter flags ten messages as spam. Eight really are spam, but there are sixteen spam messages in total.
+8 ÷ 10 = 80%|Precision asks how many alerts were correct. Divide the eight correct alerts by all ten alerts.
+8 ÷ 16 = 50%|Recall asks how much spam we found. We caught eight out of sixteen, so the filter still misses half.
+23 minutes|Predicting how many minutes a delivery will take means estimating a quantity. That is regression.
+Late or on time?|Change the question to whether the delivery will be late. Now the answer is a category, so use classification.
+Quantity vs category|Even a number can name a category. A bus route number is a label, because averaging route numbers makes no sense.
+2, 4, 6, 100|One value is missing in a new row. Use the known training values to estimate a typical replacement.
+(4 + 6) ÷ 2 = 5|Sort the values and average the middle two. The median is five, even with a large value of one hundred.
+Missing → 5|Use that same five for missing validation entries. Learning the replacement from validation data would leak information.
+Mean 50 • Spread 10|Two features use different units. Standardization measures each value relative to its own mean and standard deviation.
+70 − 50 = 20|For a score of seventy, subtract the training mean of fifty. That leaves twenty points above average.
+20 ÷ 10 = 2|Divide by the standard deviation of ten. The score is two standard deviations above the mean.
+y = 3x + 2|Imagine a line that starts at two and rises three units every time the input increases by one.
+3 × 4 + 2 = 14|At an input of four, multiply by three, then add two. The predicted value is fourteen.
+16 − 14 = 2|The observed value is sixteen. Subtract the prediction to get a positive residual of two. The line underestimated this example.
+Score → probability|Logistic regression turns a score into a probability between zero and one using a sigmoid function.
+0.7 ≥ 0.6|Suppose the probability is zero point seven and our threshold is zero point six. The prediction is positive.
+0.7 < 0.8|Raise the threshold to zero point eight. The very same probability now gives a negative prediction.
+Distance > 10 km?|A decision tree starts with a question. Is the planned trip longer than ten kilometers?
+12 km → yes|For a twelve kilometer trip, follow the yes branch. Suppose that branch ends in a leaf labeled long.
+Leaf → long trip|The leaf gives the prediction. Shorter routes might need a second question about traffic before reaching their leaf.
+k = 3|To label a new point, find the three closest examples with known labels.
+Blue • Red • Blue|The first neighbor is blue, the second is red and the third is blue. Each gets a vote.
+Blue wins 2 to 1|Blue wins by two votes to one. Changing the scale of a feature can change which points are closest.
+Centers 1 and 10|Group four points without labels. Start with cluster centers at one and ten.
+[1, 3]    [8, 10]|Assign each point to the nearest center. One and three go together, while eight and ten form the other group.
+Centers 2 and 9|Average each group. Our centers move to two and nine. Repeat the assignment until the groups settle.
+12 true positives|A classifier correctly identifies twelve positive examples and six negative ones. It makes two mistakes.
+18 ÷ 20 = 90%|Add the correct counts and divide by twenty. Accuracy is ninety percent, but it hides the kind of mistakes made.
+False alert or miss?|A false positive raises a false alarm. A false negative misses a real case. A confusion matrix keeps those counts separate.
+#2
+GET /students/42|A route combines a method and a path. To read the record for student forty two, use a get request.
+PATCH /students/42|To change just the name, keep the same path but switch to patch and send the new name.
+POST /students|To create another student, post to the collection. The path identifies the resource and the method describes the action.
+Request → parser|Imagine a student signup request arriving as raw text. The JSON parser runs before the route.
+Validate → next()|A second middleware checks the name. If the input passes, it calls next to hand over control.
+Route → response|The route can now save the student. If validation fails, send an error instead of continuing to the route.
+201 • Created|The server creates a new course. A response code of two hundred and one tells the client that creation succeeded.
+400 • Bad request|Now send malformed input. A four hundred response tells the client to fix the request.
+404 • Not found|Finally, ask for a course that does not exist. A four oh four means the requested resource was not found.
+Content-Type|A client sends a student record. The content type header tells the server to interpret the body as JSON.
+{"year": 2}|The parser reads the year as a number because two is written without quotes.
+2 vs "2"|Put the same digit inside quotes and it becomes text. Check the type before doing arithmetic.
+GET /courses/42|Look at a request for course forty two. The course identifier is part of the path.
+?lang=en|Add a question mark followed by a language preference. This is the query string.
+params.id • query.lang|In Express, read the identifier from route parameters and the preference from the query. Validate both before using them.
+Score = 91|Imagine a quiz accepts only whole scores from zero through one hundred. Ninety one passes both checks.
+Score = 104|One hundred and four is a whole number, but it fails the range check.
+Score = 6.5|Six point five is inside the range but fails the integer check. Check both rules before saving.
+Create → read|Create a course by posting its details. Then use the returned identifier to read the saved course.
+Update → PATCH|A spelling error appears in the title. Send a patch request with the corrected field to update that record.
+Delete → DELETE|Deleting the record completes the four basic operations. Create, read, update and delete make up the term CRUD.
+Request → lookup|A student opens a lesson. The handler calls a database function and gets a promise for the result.
+await findCourse(id)|Await pauses this handler until the lookup settles. Other requests can still be served while it waits.
+Found → JSON|If the course exists, send its data. Otherwise return a not found response and stop before sending anything else.
+Page 3 • Size 10|A catalog shows ten courses per page. Which rows should appear on page three?
+(3 − 1) × 10 = 20|Two complete pages come before this one. Multiply two by ten to skip twenty rows.
+Rows 21–30|Take the next ten rows. Always keep a consistent sort order so tied entries do not jump between pages.
+Set score to 40|Suppose a network timeout makes a client repeat a request. Setting a score to forty twice still leaves forty.
+Add 10 twice|Now imagine adding ten twice. The second call adds another ten, so the final state changes.
+Same final state?|A request is idempotent when repeating it has the same intended effect as doing it once.
+Database error|A database call fails while loading a course. The route needs to pass the error to a central handler.
+next(err)|Calling next with the error sends control to Express error middleware registered after the routes.
+500 • Server error|Return a clear server error to the client. Keep internal diagnostic details in the server logs.
+POST → ID 42|Start with isolated test data. Create a course and capture the identifier returned by the application.
+GET /courses/42|Read that course through its public route. Compare the status and title with the expected values.
+Write → read → verify|This checks routing, validation and storage together. Also try invalid input and verify no record is created.
+#3
+[3, 8, 2]|Three values sit next to each other in memory. In a C plus plus array, counting positions starts at zero.
+a[1] = 8|Index one points to the second value, eight. Direct access jumps straight to this position.
+0 ≤ i < 3|The last valid index is two. Stop before three to avoid reading beyond the array.
+n = 4|Imagine passing four into a function that increases its parameter by one.
+int x → copy|With a value parameter, the function changes a copy to five. The original variable stays four.
+int& x → original|Add an ampersand to the parameter type. Now the name refers to the original, so the caller sees five.
+Counter|A class describes a kind of object. Our counter has a private number and a public method to increase it.
+A = 0    B = 0|Create two counters. The constructor initializes each object's number to zero.
+A = 2    B = 0|Increment the first counter twice. Its value becomes two, while the other object's separate number stays zero.
+7 ÷ 2|Suppose you split seven units into two equal parts. The types of your operands decide what division returns.
+7 / 2 = 3|With two positive integers, division discards the fractional part. Storing that result in a double is too late.
+7.0 / 2 = 3.5|Make one operand a floating point value before dividing. Now the result keeps the fraction.
+sum = 0|Let's add the numbers one through four. Initialize a running total to zero.
+i ≤ 4|Start the counter at one. Test whether it is at most four, add it to the total, then increment it.
+1 → 3 → 6 → 10|The totals are one, three, six and ten. When the counter becomes five, the loop stops.
+"planet"|Think of a string as an ordered sequence. The first letter in planet has index zero.
+substr(1, 3)|Start at index one and take three characters. The second argument is a count, not an ending index.
+"lan"|The letters are L, A and N. To include the first letter instead, start at zero.
+[3, 5]|A vector can grow as we add elements. This one begins with two values.
+push_back(7)|Append seven at the end. The vector now holds three elements.
+pop_back() → [3, 5]|Remove the last item. Size falls back to two, but allocated capacity may stay larger.
+n = 4|A variable holds a value at a location in memory. Here that value is four.
+int* p = &n|The ampersand gives us the address of the variable. Store the address in a pointer.
+*p = 9 → n = 9|The star follows the pointer back to the object. Writing nine through it changes the original value.
+Point(3, 5)|A point needs two coordinates. Calling its constructor passes three and five as arguments.
+x(a), y(b)|A member initializer list passes the first argument to the horizontal coordinate and the second to the vertical coordinate.
+x = 3    y = 5|Both fields are ready when the constructor body begins. Initialization follows the order of the member declarations.
+Animal → Dog|A dog is an animal. We model that relationship by deriving a dog class from an animal class.
+virtual sound()|Give the base class a virtual sound method. The derived class overrides it with a bark.
+Animal& → Dog|Even through an animal reference, the call reaches the dog's method. The override keyword helps catch signature mistakes.
+[4, 1, 3, 2]|Sort only the first three items of this vector. Start the range at the first position.
+[begin, begin + 3)|The ending iterator sits just after the items we want. The fourth item is excluded.
+[1, 3, 4, 2]|The first three values are in ascending order. To sort everything, use the vector's end iterator instead.
+5, 2, 5|Suppose we need to track which numbers appeared, and how many times each occurred.
+set → {2, 5}|A set keeps distinct keys. Inserting five a second time leaves the set unchanged.
+map → 2:1, 5:2|A map can associate each key with a count. Increment the count on every visit, including duplicates.
+#4
+[4, 7, 9, 12]|We want the middle two elements of this Python list. Start counting at index zero.
+a[1:3]|Start at one and stop before three. That includes indices one and two.
+[7, 9]|The slice returns a new list containing seven and nine. The original four elements are still there.
+range(1, 6, 2)|Read the arguments as start, stop and step. Start at one and add two each time.
+1 → 3 → 5|The loop visits one, three and five. Seven would go beyond the stopping point.
+1 + 3 + 5 = 9|Add the visited numbers to get nine. Remember, the stop value itself is excluded.
+banana|How often does each letter occur in banana? Use one dictionary entry per distinct letter.
+get(ch, 0) + 1|Look up each letter's previous count. Use zero if the letter is missing, then add one and save it.
+b: 1    a: 3    n: 2|Three keys account for all six letters. Add the counts together to check your answer.
+"  Riya  "|Suppose a user types a name with extra spaces and mixed case. Clean it before comparing names.
+strip() → "Riya"|Strip removes surrounding whitespace. The letters themselves keep their original case.
+lower() → "riya"|Convert to lowercase next. Strings are immutable, so save the new result if you want to keep it.
+marks = 75|Test a score of seventy five against two cutoffs, ninety and sixty.
+75 ≥ 90? No|The first condition fails, so Python moves on to the next branch.
+75 ≥ 60? Yes|The second condition succeeds. Python runs that branch and skips the remaining alternatives.
+square(4)|We want a reusable way to square a number. Calling the function binds four to its parameter.
+return 4 × 4|The function multiplies four by itself. Return sends sixteen back to the caller.
+16 + 1 = 17|Now the caller can add one. Printing the number inside the function alone would not supply that return value.
+point = (3, 8)|A tuple groups two coordinates in order. Its positions cannot be reassigned.
+x, y = point|Unpacking gives the first coordinate to the first variable and the second coordinate to the second.
+x, y = y, x|Python evaluates the right side first. The names swap values without modifying the original tuple.
+{1, 2, 3}    {2, 3, 4}|Two groups share some members. Which members belong to both groups?
+A & B → {2, 3}|Intersection keeps only shared elements. Two and three occur in both sets.
+A − B → {1}|Difference keeps members of the first set that the second lacks. Only one remains.
+range(6)|A list comprehension can combine filtering with a calculation. Start with numbers zero through five.
+x % 2 == 0|Keep numbers whose remainder after division by two is zero. That leaves zero, two and four.
+x * x → [0, 4, 16]|Square each remaining number to build the result. The filter selects inputs and the expression transforms them.
+int("ten")|Suppose a program expects digits but receives the word ten. Integer conversion cannot parse it.
+ValueError|Python raises a value error. A matching exception handler can ask the user for digits.
+finally|A finally block runs when control leaves the statement. Use it for cleanup that should happen even after an error.
+open → with|To add a line to an existing file, open it inside a with block and choose the mode carefully.
+"a" → append|Append mode keeps the old content and writes at the end. Write mode would first truncate the file.
+Close automatically|Leaving the block closes the file automatically. A newline keeps the next entry on a separate line.
+__init__|A class can initialize a separate score for each player. Both players start at zero.
+self.score += 3|A method adds three to the score of the object receiving the call. Call it twice on the first player.
+A = 6    B = 0|The first player reaches six. The second remains at zero because each instance stores its own score.
+#5
+Students → ID|Give each student a unique identifier. This primary key tells two students apart even if their names match.
+Enrollments → student_id|An enrollment uses a foreign key to point to an existing student. One student can have many enrollments.
+Student + course|Make the student and course identifiers a composite key to prevent duplicate enrollment in the same course.
+A: 2 orders    B: 0|Two customers visit a store. The first has two orders and the second has none.
+INNER JOIN → 2|An inner join produces one row per matching pair. Only the first customer matches, giving two rows.
+LEFT JOIN → 3|A left join keeps the second customer as well. The order fields are null, giving three rows altogether.
+WHERE → rows|Imagine counting active students in each department. First filter individual rows to keep active students.
+GROUP BY → count|Group the remaining rows by department. Suppose computer science has three and information technology has one.
+HAVING count ≥ 2|Keep groups with at least two students. Only computer science remains. Having filters groups after aggregation.
+74, 75, 92|Find students with marks of at least seventy five. Choose names as the output column.
+WHERE marks ≥ 75|The condition compares each score with the cutoff. Seventy four fails and seventy five passes.
+75 and 92|Return the two matching names. Using strictly greater than would exclude the student right on the cutoff.
+92, 83, 92|Three students compete for two places. Start by sorting their marks from largest to smallest.
+ORDER BY marks DESC|Two scores tie at ninety two. Use the student identifier as a second sorting key.
+LIMIT 2|Return the first two rows. A unique tie breaker keeps their order consistent across requests.
+0, NULL, 8|A recorded zero and a missing score have different meanings. Zero is known, while null means no score is available.
+WHERE score IS NULL|To find missing scores, test with is null. An ordinary equality comparison with null gives an unknown result.
+COALESCE(score, 0)|For a report, the coalesce function can display zero instead. The underlying missing value remains unchanged.
+Title × 100 rows|Imagine a course title copied into a hundred enrollment records. A rename now requires a hundred updates.
+Courses → title|Store the title once in a courses table. Give each course a unique identifier.
+Enrollment → course ID|Each enrollment now points to the course by identifier. A single edit changes the title everywhere the tables are joined.
+10,000 students|A student table contains ten thousand rows. Finding one email by scanning every row can take many comparisons.
+Index → email|An index organizes email values and points to matching rows. The database can use it to narrow a search.
+Reads vs writes|Every new student also updates the index. Faster lookups come with extra storage and work on writes.
+Reserve → record|Booking a classroom takes two changes. Reserve the room and create a booking record.
+Failure → rollback|Imagine the record fails to save. A rollback cancels the reservation so the room remains available.
+Success → commit|If both steps work, commit them together. This all or nothing behavior is called atomicity.
+50, 70, 90|Which marks are above the class average? Break the question into two queries.
+AVG = 70|The inner query adds the three marks and divides by three. It returns a single value of seventy.
+marks > 70 → 90|The outer query compares every mark with seventy. Only ninety is strictly above the average.
+Courses → active only|A dashboard repeatedly asks for active courses. Give that query a name by creating a view.
+ID + title|The view selects only identifiers and titles from rows marked active. Other columns stay out of the output.
+Query the view|When the base data changes, a regular view reflects the change on the next query. A materialized result needs refreshing.
+Two departments|We need to rank students inside each department while keeping a separate row for every student.
+PARTITION BY dept|Partition the rows by department. Within each partition, order by marks and break ties by identifier.
+1, 2   →   1, 2|Row numbering starts at one in each department. Unlike a grouped summary, the window function keeps every student's row.
+#6
+One process|Think of a running editor as a process. Its threads share the same code and heap, but have separate stacks.
+5 + 1 → 6 twice|Two threads read a shared counter at five. Each adds one and writes six. One increment disappears.
+Lock → 7|Protect the whole update with a mutex. The second thread now reads six and writes seven.
+Arrival 1 • Finish 7|A job arrives at time one. Another job keeps the processor busy until time four. Our job finishes at seven.
+7 − 1 = 6|Turnaround time measures the entire stay in the system. Subtract arrival from completion to get six.
+6 − 3 = 3|Three units were spent on the processor. With no other delays, the remaining three units were waiting time.
+2,100 ÷ 1,024|Translate virtual address twenty one hundred using pages of one thousand and twenty four bytes.
+Page 2 • Offset 52|Two whole pages fit before the address, leaving an offset of fifty two. Look up page two in the page table.
+5 × 1,024 + 52|Suppose page two maps to frame five. Keep the same offset and add it to the frame's starting address.
+Application → read|A program wants bytes from a file. Reading a device directly requires privileges the application does not have.
+System call → kernel|A system call enters the kernel. It checks the file descriptor and performs the requested work.
+Return → bytes read|The kernel returns a result to the caller. Changing privilege mode need not mean changing processes.
+Ready → running|A ready process has everything it needs except processor time. The scheduler picks it to run.
+Running → blocked|The process requests disk input and must wait. Another ready task can take the processor.
+Blocked → ready|When the input finishes, the task becomes ready again. It runs after the scheduler selects it.
+Task A → timer|A timer interrupts task A. To let task B run, the operating system must preserve where A stopped.
+Save A • Restore B|Save the registers and program counter of the first task. Load the saved state of the second.
+Resume B|The second task resumes its own instructions. Frequent switches use processor time that could otherwise do useful work.
+A: 5    B: 2|Two jobs share a processor. The first needs five units, the second needs two. Give each turn two units.
+0–2: A    2–4: B|The first job runs for two units and rejoins the queue. The second job takes its turn and finishes at four.
+4–7: A|Only the first job remains. It runs for two units and then one more, finishing at seven.
+3 printers → 3 permits|A lab has three printers. A counting semaphore starts with one permit for each available printer.
+3 → 2 → 1 → 0|Three tasks take a permit each. A fourth task must wait because none are left.
+Release → 1|Returning a permit lets another task proceed. For exclusive ownership of a single critical section, consider a mutex.
+A holds X|Task A holds the first lock and needs a second one. Task B already has that second lock.
+A → B → A|Now task B asks for the first lock. Each task waits for the other. This cycle creates a deadlock.
+X before Y|Require every task to take the locks in the same order. That breaks the possibility of circular wait here.
+A, B, A, C|Two frames hold pages A and B. We access A again, then C arrives. Which page should leave?
+FIFO → remove A|First in, first out removes the earliest arrival. A was loaded first, even though it was just used.
+LRU → remove B|Least recently used looks at the latest access instead. B has been idle longer, so it leaves.
+8 − 6 = 2 KB|A six kilobyte request receives an eight kilobyte block. Two kilobytes are wasted inside it. That's internal fragmentation.
+3 KB + 4 KB|Now consider two separate free gaps of three and four kilobytes. Seven kilobytes are available in total.
+Largest gap = 4 KB|Neither gap fits one contiguous request for six kilobytes. This is external fragmentation.
+Head at 50|A disk head starts at track fifty. Pending requests are at eighty, forty five and sixty. Pick the nearest first.
+50 → 45 → 60|Move five tracks to forty five. Now sixty is closer than eighty, so travel another fifteen tracks.
+5 + 15 + 20 = 40|Finish at eighty. The last move adds twenty, bringing total head travel to forty tracks.
+#7
+HTTP request|When you open a page over a traditional web connection, the browser creates a request describing what it wants.
+TCP → IP|The transport layer uses ports to deliver data to a process. The network layer adds addresses for routing between networks.
+Frame → next hop|The link layer carries the packet inside a frame to the next hop. Each layer handles one part of delivery.
+File transfer|Imagine downloading a file. Every byte must arrive in order. Missing bytes can make the file unusable.
+TCP → ordered bytes|The transmission control protocol uses acknowledgments and retransmissions to deliver an ordered byte stream.
+UDP → datagrams|A live audio application might prefer to skip late packets. User datagram protocol leaves recovery and ordering to the application.
+Name → address|A browser needs an address for a domain name. A resolver looks up a matching record and can cache the answer.
+TTL = 300 seconds|The record has a lifetime of three hundred seconds. Another request arrives ninety seconds later.
+300 − 90 = 210|The cached answer has two hundred and ten seconds left. Reusing it can save a network lookup.
+192.168.1.34|An internet protocol version four address has four decimal groups. Each group represents eight bits.
+4 × 8 = 32 bits|Four groups give thirty two bits. Each group can represent values from zero through two hundred and fifty five.
+/24 → 8 host bits|A prefix of twenty four leaves eight bits for the host portion. A longer prefix would leave fewer.
+32 − 26 = 6|How many addresses fit in a network with a prefix of twenty six? Subtract that prefix from thirty two.
+2⁶ = 64|Six bits are free to vary. Two choices for each bit give sixty four possible addresses.
+64 − 2 = 62|For this conventional subnet, reserve the network and broadcast addresses. Sixty two remain for hosts.
+Laptop → switch|A laptop sends a frame on the local network. A switch uses the destination hardware address to forward it.
+Gateway → router|For a destination outside the subnet, the laptop sends its frame to the gateway. The router examines the destination network address.
+Packet → next network|At the next link, the frame addresses change. The packet normally keeps its final destination address.
+Remote website|A laptop needs to send a packet to a distant website. The first local hop is the gateway.
+ARP → gateway MAC|Address resolution finds the gateway's hardware address from its local network address. The remote server is outside this link.
+Cache → reuse|The laptop remembers the mapping for later frames. It can reuse the result instead of asking again every time.
+Discover → offer|A laptop joins a network and asks for configuration. A server offers an available address.
+Request → acknowledge|The laptop requests the selected offer. The server confirms the assignment and provides a lease period.
+D • O • R • A|Remember the four stages as discover, offer, request and acknowledge. The lease allows temporary use of the address.
+GET /courses|A browser asks for a catalog. The method describes the action and the path names the resource.
+200 OK|The server responds with a status code indicating success. The content type header describes the data format.
+Body → course list|The response body carries the actual list. The client reads the data and renders a card for each course.
+1 MB = 8 Mb|Estimate the transmission time for one decimal megabyte. Multiply the bytes by eight to convert to bits.
+8 Mb ÷ 2 Mb/s|At two megabits per second, divide eight by two. Transmission takes four seconds without overhead.
+4 seconds + delays|Propagation and queueing can add time. Bandwidth tells you the rate, while latency describes delay.
+Message → packets|A network divides a large message into smaller packets. Different transfers can share one link.
+Arrivals → queue|When packets arrive faster than a link can send them, they wait in a queue. A burst means a longer wait.
+Full buffer → loss|If the buffer fills, more packets may be dropped. Traffic levels explain why delays can vary on the same path.
+Window = 6 KB|A receiver advertises room for six kilobytes. The sender must avoid overwhelming that receiver.
+In flight = 4 KB|Suppose four kilobytes have been sent but remain unacknowledged. They already occupy part of the window.
+6 − 4 = 2 KB|Only two more kilobytes fit under this limit. Network congestion may restrict the sender further.
+#8
+IaaS → virtual machine|Imagine hosting a learning app. Rent a virtual machine and manage its operating system yourself. That's infrastructure as a service.
+PaaS → deploy code|Move to a managed runtime and deploy your code. The provider handles the runtime. That's platform as a service.
+SaaS → use software|Open a finished online document editor. You're using software as a service. The key difference is what you manage.
+One bigger server|More students join a course. Adding memory to one existing server is vertical scaling.
+More servers|Adding extra servers is horizontal scaling. A load balancer shares requests among healthy instances.
+4 × 100 = 400|Four servers handling a hundred requests each could handle four hundred per second, if no shared bottleneck gets in the way.
+Object → photo|A student uploads a photo. Store it under a key so the application can retrieve that individual object.
+Block → disk|A virtual machine needs a boot disk. Block storage provides a disk-like volume for the operating system.
+File → shared folder|A team needs shared folders and paths. File storage fits this access pattern. Choose storage based on how you read and write.
+Public cloud|A cloud provider offers infrastructure to many customers. Each customer can rent capacity on demand.
+Private cloud|A college instead reserves its own cloud for one organization. Students and staff share this private environment.
+Hybrid cloud|Connect the college cloud to public capacity during exams. When the two environments work together, that design is hybrid.
+Host = 32 GB|A physical host has thirty two gigabytes of memory. Reserve four for the host itself.
+3 guests × 8 GB|A hypervisor presents resources to guest machines. Give each of three guests eight gigabytes, for a total of twenty four.
+32 − 4 − 24 = 4|That leaves four gigabytes unassigned. Each guest has its own operating system and needs a resource budget.
+One image|An image packages application files and dependencies. Think of it as a reusable template.
+Three containers|Start three containers from that image. Each instance can run separate processes while sharing the host kernel.
+Persistent volume|Replacing a container can discard local changes. Keep lasting records in a persistent volume or database.
+Request → function|When a student submits a quiz, a web request triggers a function. The provider manages the machine running it.
+Answers → score|The function validates choices, compares them with the answer key and returns a score.
+Progress → storage|The next request could run on another machine. Save lasting progress in a persistent store instead of a local variable.
+Region → zones|A region covers a geographic area. Inside it, availability zones separate infrastructure into different failure domains.
+Zone A + Zone B|Run a copy of the course service in each zone. If one fails, route requests to the healthy copy.
+Check dependencies|The surviving copy still needs capacity and data access. A shared database in the failed zone could stop both copies.
+09:45 → 10:00|A service fails at ten. The last usable backup is from nine forty five. Fifteen minutes of data may be missing.
+10:00 → 10:40|Service returns at ten forty. The outage lasted forty minutes, separate from the data gap.
+RPO vs RTO|The recovery point objective limits acceptable data loss in time. The recovery time objective sets the target for restoring service.
+First request → miss|A class opens the same diagram. The first request reaches a nearby edge server with no cached copy.
+Origin → edge|The edge retrieves the diagram from the origin. If caching is allowed, it saves a copy for later requests.
+Next request → hit|The next student can receive the image directly from that edge. A versioned filename helps distribute a changed diagram.
+Metrics → trend|Students report slow pages. Response time metrics show when the slowdown began and how often it occurs.
+Trace → 850 ms|A trace follows one request across services. Eight hundred and fifty milliseconds of a one second request went to the database.
+Logs → details|Inspect the matching log entries to identify the query. Metrics show the trend, traces locate the delay and logs provide details.
+Desired pods = 4|A Kubernetes deployment asks for four replicas. The scheduler places pods on nodes with available capacity.
+4 − 1 = 3|One pod disappears. The controller compares three remaining replicas with the desired four and requests a replacement.
+Service → stable address|A service gives clients a stable address even as the individual pods change. Clients do not need to track each replacement.
