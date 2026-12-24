@@ -700,3 +700,16 @@ aside button,
     line-height: 1.5;
   }
 }
+.player select {
+  width: auto;
+  font: 600 14px Arial;
+  letter-spacing: 0;
+  padding: 7px 10px;
+  margin: 0;
+  background: #eef1ff;
+  border: 1px solid #c5caf0;
+  color: #292ea3;
+}
+.player [lang="hi"] {
+  line-height: 1.7;
+}

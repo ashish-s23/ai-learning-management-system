@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CirclePlay, X, Captions } from "lucide-react";
+import dubbing from "./hinglish.json";
 import catalog from "./videos.json";
 
 const clock = (s) =>
@@ -26,6 +27,43 @@ export default function LessonVideo({ course, lesson, compact = false }) {
 }
 
 function Player({ clip, close }) {
+  const [voice, setVoice] = useState(() => {
+    try {
+      return localStorage.getItem("learnova.voice") === "en" ? "en" : "hi";
+    } catch {
+      return "hi";
+    }
+  });
+  const position = useRef(null);
+  const src = (voice === "hi" ? "/hinglish/" : "/videos/") + clip.file + ".mp4";
+  const scenes = clip.scenes.map((scene, i) => ({
+    ...scene,
+    text: voice === "hi" ? dubbing[clip.file][i] : scene.text,
+  }));
+  function changeVoice(language) {
+    const media = player.current;
+    position.current = media
+      ? {
+          seconds: media.currentTime,
+          paused: media.paused,
+          rate: media.playbackRate,
+        }
+      : null;
+    setFailed(false);
+    setVoice(language);
+    try {
+      localStorage.setItem("learnova.voice", language);
+    } catch {}
+  }
+  function resume() {
+    const saved = position.current;
+    if (!saved) return;
+    const media = player.current;
+    media.currentTime = saved.seconds;
+    media.playbackRate = saved.rate;
+    if (!saved.paused) media.play().catch(() => {});
+    position.current = null;
+  }
   const dialog = useRef(null);
   const player = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -58,7 +96,15 @@ function Player({ clip, close }) {
       <section>
         <div className="row">
           <small>
-            <Captions /> AI narration · English
+            <Captions /> AI voice
+            <select
+              aria-label="AI voice"
+              value={voice}
+              onChange={(e) => changeVoice(e.target.value)}
+            >
+              <option value="hi">Hinglish</option>
+              <option value="en">English</option>
+            </select>
           </small>
           <button aria-label="Close video" onClick={close}>
             <X />
@@ -70,9 +116,11 @@ function Player({ clip, close }) {
             ref={player}
             controls
             playsInline
-            autoPlay
+            key={src}
+            onLoadedMetadata={resume}
+            autoPlay={!position.current?.paused}
             aria-label={clip.title}
-            src={"/videos/" + clip.file + ".mp4"}
+            src={src}
             onError={() => setFailed(true)}
             onTimeUpdate={(e) =>
               setActive(
@@ -85,17 +133,20 @@ function Player({ clip, close }) {
         ) : (
           <p role="alert">
             Video playback is unavailable. Read the transcript below or{" "}
-            <a href={"/videos/" + clip.file + ".mp4"}>open the MP4</a>.
+            <a href={src}>open the MP4</a>.
           </p>
         )}
         {!failed && (
-          <p className="mobileCaption">{clip.scenes[active]?.text}</p>
+          <p className="mobileCaption" lang={voice}>
+            {scenes[active]?.text}
+          </p>
         )}
         <details open={failed || undefined}>
           <summary>Transcript</summary>
-          {clip.scenes.map(({ start, text }, i) => (
+          {scenes.map(({ start, text }, i) => (
             <button
               key={i}
+              lang={voice}
               disabled={failed}
               className={"cue " + (i === active ? "playing" : "")}
               onClick={() => seek(start)}

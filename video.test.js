@@ -27,3 +27,21 @@ test("Each built-in lesson has a distinct playable MP4 asset and a timed transcr
   }
   assert.equal(used.size, 108);
 });
+
+test("Hinglish narration covers every scene and includes each course audio track", () => {
+  for (const [i, lessons] of Object.values(clips).entries()) {
+    const lines = readFileSync("studio/hi/" + i + ".txt", "utf8")
+      .trim()
+      .split(/\r?\n/);
+    assert.equal(lines.length, lessons.length * 3);
+    assert.ok(lines.every((line) => /[\u0900-\u097f]/.test(line)));
+    for (let j = 0; j < lessons.length; j += 4) {
+      const track = readFileSync("studio/audio/" + lessons[j].file + ".m4a");
+      assert.ok(
+        track.includes("mp4a") &&
+          track.includes("mdat") &&
+          track.length > 100000,
+      );
+    }
+  }
+});
